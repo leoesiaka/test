@@ -1,0 +1,3961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nurture Box Edu • Personalised 1-on-1 Online Tutoring</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap');
+        :root {
+            --royal-purple: #5B21B6;
+            --gold: #D4AF37;
+            --burnt-orange: #EA580C;
+            --light-bg: #F8F4FF;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap');
+        :root {
+            --royal-purple: #5B21B6;
+            --gold: #D4AF37;
+            --burnt-orange: #EA580C;
+            --light-bg: #F8F4FF;
+            --nav-height: 92px;
+            --nav-height-scrolled: 68px;
+            --glass: rgba(255,255,255,0.88);
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html,body { height:100%; }
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+            line-height:1.6;
+            color:#111827;
+            background: white;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+        }
+        .heading-font { font-family: 'Playfair Display', serif; }
+html, body {
+    height: 100% !important;
+}
+body {
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif !important;
+ 
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+}
+/* All headings & elegant/display text now use modern serif */
+.heading-font,
+h1, h2, h3, h4, .logo-text, .services-title, .team-title, .impact-title, .how-title {
+    font-family: 'DM Serif Display', serif !important;
+    font-weight: 900 !important; /* DM Serif Display looks best at regular weight for elegance */
+}
+        /* ==================== NAVBAR (IMPROVED) ==================== */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(15,23,42,0.04);
+            transition: all 300ms cubic-bezier(.2,.9,.2,1);
+            height: var(--nav-height);
+            display:flex;
+            align-items:center;
+        }
+        nav.scrolled {
+            height: var(--nav-height-scrolled);
+            box-shadow: 0 14px 40px rgba(2,6,23,0.08);
+            background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9));
+            border-bottom-color: rgba(15,23,42,0.06);
+        }
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+            width:100%;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:20px;
+        }
+.nav-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 28px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* if you have other items beside the logo, keep this */
+  text-decoration: none;
+  color: var(--royal-purple); /* fallback for accessibility */
+}
+/* Big, responsive wordmark-only logo */
+.logo-wordmark {
+  height: clamp(6px, 15vw, 190px); /* adjust min/ideal/max height here */
+  width: auto;
+  max-width: 520px; /* prevents runaway width on ultra-wide screens */
+  display: block;
+  object-fit: contain;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+/* optional smaller tweaks for very small screens */
+@media (max-width: 420px) {
+  .nav-container { padding: 0 14px; }
+  .logo-wordmark { height: clamp(36px, 12vw, 80px); max-width: 280px; }
+}
+        /* Desktop menu */
+        .nav-menu {
+            display:flex;
+            gap:26px;
+            align-items:center;
+            font-weight:600;
+            font-size:15px;
+        }
+        .nav-link, .nav-btn-link {
+            color:#0f172a;
+            text-decoration:none;
+            padding:8px 6px;
+            border-radius:8px;
+            display:inline-flex;
+            align-items:center;
+            gap:8px;
+            transition: all 180ms ease;
+        }
+        .nav-link:focus, .nav-link:hover, .nav-btn-link:focus, .nav-btn-link:hover {
+            color: var(--royal-purple);
+            outline: none;
+            transform: translateY(-1px);
+        }
+        /* Dropdown (accessible) */
+        .dropdown {
+            position:relative;
+        }
+        .dropdown > button {
+            background:transparent;
+            border:0;
+            padding:8px 10px;
+            cursor:pointer;
+            display:inline-flex;
+            align-items:center;
+            gap:8px;
+            font-weight:600;
+            color:#0f172a;
+            border-radius:8px;
+        }
+        .dropdown > button:focus {
+            box-shadow: 0 0 0 4px rgba(91,33,182,0.08);
+        }
+        .dropdown-panel {
+            position:absolute;
+            top:calc(100% + 12px);
+            left:0;
+            min-width: 360px;
+            background:white;
+            border-radius:18px;
+            padding:18px;
+            box-shadow: 0 18px 50px rgba(2,6,23,0.12);
+            transform-origin: top left;
+            opacity:0;
+            visibility:hidden;
+            transform: translateY(8px) scale(.98);
+            transition: all 210ms cubic-bezier(.2,.9,.2,1);
+            z-index:999;
+        }
+        .dropdown[data-open="true"] .dropdown-panel {
+            opacity:1;
+            visibility:visible;
+            transform: translateY(0) scale(1);
+        }
+        .dropdown-grid {
+            display:grid;
+            grid-template-columns: 1fr 1fr;
+            gap:12px 18px;
+            align-items:start;
+        }
+        .dropdown-grid a {
+            display:block;
+            padding:8px 6px;
+            color:#334155;
+            text-decoration:none;
+            border-radius:8px;
+            transition: all 160ms ease;
+            font-weight:500;
+            font-size:14.5px;
+        }
+        .dropdown-grid a:hover, .dropdown-grid a:focus {
+            color: var(--burnt-orange);
+            padding-left:10px;
+        }
+        /* Right-side nav buttons */
+        .nav-utilities {
+            display:flex;
+            align-items:center;
+            gap:12px;
+        }
+        .cta {
+            background:var(--royal-purple);
+            color:white;
+            padding:10px 16px;
+            border-radius:12px;
+            text-decoration:none;
+            font-weight:700;
+            display:inline-flex;
+            gap:8px;
+            align-items:center;
+        }
+        .cta.secondary {
+            background:transparent;
+            color:var(--royal-purple);
+            border:2px solid rgba(91,33,182,0.12);
+            padding:8px 14px;
+            font-weight:700;
+        }
+        .phone {
+            display:inline-flex;
+            align-items:center;
+            gap:8px;
+            color:var(--royal-purple);
+            font-weight:700;
+            font-size:14px;
+            text-decoration:none;
+        }
+        /* Hamburger (mobile) */
+        .hamburger {
+            display:none;
+            width:44px;
+            height:44px;
+            border-radius:10px;
+            align-items:center;
+            justify-content:center;
+            cursor:pointer;
+            font-size:18px;
+            color:var(--royal-purple);
+            background:linear-gradient(180deg, rgba(91,33,182,0.06), rgba(91,33,182,0.03));
+            border:1px solid rgba(91,33,182,0.06);
+        }
+        /* Mobile: off-canvas */
+        .mobile-drawer {
+            position:fixed;
+            inset:0;
+            display:none;
+            z-index:20000;
+        }
+        .mobile-backdrop {
+            position:absolute; inset:0; background:rgba(2,6,23,0.4); opacity:0; transition:opacity 180ms ease;
+        }
+        .mobile-panel {
+            position:absolute;
+            right:0;
+            top:0;
+            height:100%;
+            width:340px;
+            max-width:92%;
+            background:white;
+            box-shadow: -20px 0 50px rgba(2,6,23,0.18);
+            transform: translateX(18%);
+            transition: transform 240ms cubic-bezier(.2,.9,.2,1);
+            padding:24px;
+            overflow:auto;
+        }
+        .mobile-drawer[data-open="true"] { display:block; }
+        .mobile-drawer[data-open="true"] .mobile-backdrop { opacity:1; }
+        .mobile-drawer[data-open="true"] .mobile-panel { transform: translateX(0); }
+        .mobile-close {
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            width:44px;
+            height:44px;
+            border-radius:10px;
+            background:#f3f4f6;
+            cursor:pointer;
+        }
+        .mobile-section { margin-top:18px; }
+        .mobile-link {
+            display:block;
+            padding:12px 6px;
+            color:#0f172a;
+            text-decoration:none;
+            font-weight:600;
+            border-radius:8px;
+        }
+        .mobile-toggle {
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            width:100%;
+            cursor:pointer;
+            gap:8px;
+            padding:10px 6px;
+            border-radius:8px;
+        }
+        .mobile-sublist { display:none; padding-left:14px; margin-top:6px; }
+        .mobile-sublist a { display:block; padding:8px 0; color:#334155; text-decoration:none; font-weight:500; }
+        /* small responsiveness */
+        @media (max-width: 991px) {
+            .nav-menu { display:none; }
+            .hamburger { display:flex; }
+        }
+
+        
+
+
+        .nav-link {
+            color: #111827;
+            text-decoration: none;
+            position: relative;
+            padding: 8px 0;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, var(--royal-purple), var(--burnt-orange));
+            transition: width 0.4s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+        .nav-cta {
+            background: linear-gradient(90deg, var(--royal-purple), #7c3aed);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 9999px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+        }
+        .nav-cta:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 30px 60px rgba(91,33,182,0.25);
+        }
+
+
+
+        
+        /* ==================== HERO ==================== */
+        .hero {
+            background: var(--light-bg);
+            padding: 120px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        .hero-text h1 {
+            font-size: 50px !important;
+            line-height: 1.05;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 24px;
+        }
+        .hero-text p {
+            font-size: 24px;
+            color: #4b5563;
+            margin-bottom: 40px;
+            max-width: 520px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: var(--royal-purple);
+            color: white;
+            padding: 18px 42px;
+            border-radius: 9999px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.4s;
+        }
+        .btn-primary:hover { background: #4c1d95; transform: scale(1.05); }
+        .btn-secondary {
+            background: transparent;
+            color: #1f2937;
+            border: 2px solid #1f2937;
+            padding: 18px 42px;
+            border-radius: 9999px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .hero-collage {
+            position: relative;
+            height: 620px;
+        }
+        /* container */
+.hero-collage {
+  position: relative;
+  height: 620px;
+}
+/* keep border thickness consistent and ensure width includes border */
+.collage-image {
+  position: absolute;
+  overflow: hidden; /* hide overflow when image fills box */
+  border: var(--border-size) solid #fff;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  box-sizing: border-box; /* important: border is included in width/height */
+  transition: transform 0.6s ease;
+  background: #eee; /* fallback while image loads */
+}
+/* image fills the container and does not affect the container's size */
+.collage-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* crop/cover without changing container size */
+  object-position: center;
+  -o-object-fit: cover;
+}
+/* hover scale on the container so border remains stable */
+.collage-image:hover { transform: scale(1.04); }
+/* example positions + sizes (you can keep your values) */
+.collage-1 { top: 40px; right: 80px; width: 340px; aspect-ratio: 700 / 520; }
+.collage-2 { bottom: 80px; left: 40px; width: 320px; aspect-ratio: 600 / 500; transform: rotate(-8deg); }
+.collage-3 { bottom: 20px; right: 180px; width: 260px; aspect-ratio: 500 / 420; transform: rotate(6deg); }
+/* badge */
+.collage-badge {
+  position: absolute;
+  bottom: 220px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  padding: 24px 36px;
+  border-radius: 28px;
+  box-shadow: var(--accent-shadow);
+  text-align: center;
+  z-index: 10;
+}
+.badge-number {
+  font-size: 62px;
+  font-weight: 700;
+  color: var(--burnt-orange);
+  line-height: 1;
+}
+/* small-screen fallback: use height instead of aspect-ratio for older browsers */
+@supports not (aspect-ratio: 1 / 1) {
+  .collage-1, .collage-2, .collage-3 {
+    height: calc(var(--computed-height, 220px)); /* adjust per-layout */
+  }
+}
+        .collage-image {
+            position: absolute;
+            border: 12px solid white;
+            border-radius: 28px;
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+            transition: transform 0.6s ease;
+        }
+        .collage-image:hover { transform: scale(1.04); }
+        .collage-1 { top: 40px; right: 80px; width: 340px; }
+        .collage-2 { bottom: 80px; left: 40px; width: 320px; transform: rotate(-8deg); }
+        .collage-3 { bottom: 20px; right: 180px; width: 260px; transform: rotate(6deg); }
+        .collage-badge {
+            position: absolute;
+            bottom: 220px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 24px 36px;
+            border-radius: 28px;
+            box-shadow: 0 25px 50px -12px rgb(91 33 182);
+            text-align: center;
+            z-index: 10;
+        }
+        .badge-number {
+            font-size: 62px;
+            font-weight: 700;
+            color: var(--burnt-orange);
+            line-height: 1;
+        }
+        /* ==================== SERVICES ==================== */
+        .services-section {
+            background: #111827;
+            color: white;
+            padding: 120px 0;
+        }
+        .services-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        .services-title {
+            text-align: center;
+            font-size: 42px;
+            line-height: 1.1;
+            margin-bottom: 80px;
+        }
+        .services-title span { color: var(--gold); }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            background: #1f2937;
+            border-radius: 28px;
+            padding: 50px 40px;
+            transition: all 0.5s cubic-bezier(0.34,1.56,0.64,1);
+            height: 100%;
+        }
+        .service-card:hover {
+            transform: translateY(-20px) scale(1.03);
+            background: #374151;
+        }
+        .service-icon {
+            width: 68px;
+            height: 68px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            margin-bottom: 30px;
+        }
+        .service-card h3 { font-size: 28px; margin-bottom: 20px; }
+        .service-card p { color: #d1d5db; font-size: 17px; line-height: 1.7; }
+        .view-services-btn {
+            display: block;
+            margin: 80px auto 0;
+            background: var(--royal-purple);
+            color: white;
+            padding: 20px 60px;
+            border-radius: 9999px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            width: fit-content;
+        }
+        /* ==================== HERO / SUPPORT IMAGE (only small relevant tweaks kept) ==================== */
+        /* Improved tags: stacked pills to the right of the image on wide screens,
+           auto-wrap and collapse nicely on small screens. Each pill has an icon and a
+           tooltip for long text. Accessible with focus. */
+        .support-tags {
+            position:absolute;
+            right:-18px;
+            top:36px;
+            display:flex;
+            flex-direction:column;
+            gap:12px;
+            width:260px;
+            pointer-events:none; /* prevent accidental overlap with image on small screens */
+        }
+        .support-pill {
+            pointer-events:auto;
+            display:flex;
+            align-items:center;
+            gap:10px;
+            background: linear-gradient(90deg,#fff,#fbfbff);
+            padding:12px 14px;
+            border-radius:999px;
+            box-shadow: 0 12px 30px rgba(2,6,23,0.08);
+            font-weight:600;
+            color:#0f172a;
+            font-size:14px;
+            text-decoration:none;
+            border:1px solid rgba(15,23,42,0.04);
+            transition: transform 180ms ease, box-shadow 180ms ease;
+            overflow:hidden;
+            white-space:nowrap;
+            text-overflow:ellipsis;
+            align-self:flex-end;
+            max-width:100%;
+        }
+        .support-pill i {
+            width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+            background: linear-gradient(135deg, rgba(91,33,182,0.12), rgba(234,88,12,0.06));
+            color:var(--royal-purple); flex-shrink:0;
+            font-size:14px;
+        }
+        .support-pill:hover, .support-pill:focus {
+            transform: translateY(-6px);
+            box-shadow: 0 22px 46px rgba(2,6,23,0.12);
+            outline: none;
+        }
+        /* tooltip: show full text on hover/focus for truncated pills */
+        .pill-label {
+            overflow:hidden;
+            text-overflow:ellipsis;
+        }
+        .support-pill[aria-label] { position:relative; }
+        .support-pill[aria-label]:hover::after,
+        .support-pill[aria-label]:focus::after {
+            content: attr(aria-label);
+            position:absolute;
+            right: calc(100% + 14px);
+            top:50%;
+            transform:translateY(-50%);
+            background:rgba(2,6,23,0.96);
+            color:white;
+            padding:8px 10px;
+            border-radius:8px;
+            font-size:13px;
+            white-space:nowrap;
+            box-shadow: 0 12px 30px rgba(2,6,23,0.18);
+            z-index:40;
+        }
+        /* ==================== OUR TEAM / FOUNDERS (NEW SECTION) ==================== */
+        .team-section {
+            background: #f8f4ff;
+            padding: 140px 0;
+        }
+        .team-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        .team-title {
+            text-align: center;
+            font-size: 44px;
+            margin-bottom: 20px;
+        }
+        .team-subtitle {
+            text-align: center;
+            font-size: 20px;
+            color: #6b7280;
+            max-width: 620px;
+            margin: 0 auto 80px;
+        }
+        .founders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+        .founder-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+            transition: all 0.4s;
+        }
+        .founder-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 70px rgba(91,33,182,0.18);
+        }
+        .founder-img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+        }
+        .founder-info {
+            padding: 32px;
+            text-align: center;
+        }
+        .founder-info h3 {
+            font-size: 24px;
+            margin-bottom: 6px;
+            color: var(--royal-purple);
+        }
+        .founder-info .title {
+            color: var(--burnt-orange);
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .founder-info .linkedin {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--royal-purple);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .founder-info .linkedin:hover {
+            color: var(--burnt-orange);
+        }
+        /* ==================== TESTIMONIAL ==================== */
+        .testimonial-section {
+            background: var(--light-bg);
+            padding: 120px 0;
+        }
+        .testimonial-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 120px;
+            align-items: center;
+        }
+        .testimonial-left h2 {
+            font-size: 42px;
+            line-height: 1.1;
+        }
+        .testimonial-right {
+            font-size: 22px;
+            line-height: 1.6;
+            font-style: italic;
+            color: #374151;
+        }
+        .testimonial-author {
+            margin-top: 40px;
+            color: var(--royal-purple);
+            font-weight: 600;
+        }
+        /* ==================== FOOTER ==================== */
+        .footer-top {
+            background: #111827;
+            color: white;
+            padding: 80px 40px 60px;
+        }
+        .footer-top-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .footer-cta {
+            font-size: 28px;
+            line-height: 1.2;
+            max-width: 460px;
+        }
+        .footer-cta span { color: var(--gold); }
+        .footer-top-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .footer-btn {
+            padding: 18px 42px;
+            border-radius: 9999px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 17px;
+            transition: all 0.4s;
+        }
+        .footer-btn.primary { background: var(--royal-purple); color: white; }
+        .footer-btn.secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        .footer-btn:hover { transform: translateY(-4px); }
+        .main-footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 100px 40px 60px;
+        }
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 60px;
+        }
+        @media (min-width: 768px) {
+            .footer-container { grid-template-columns: 2fr 1fr 1fr 1fr; }
+        }
+        .footer-col h4 {
+            color: var(--gold);
+            margin-bottom: 24px;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+        }
+        .footer-col a {
+            display: block;
+            color: #94a3b8;
+            text-decoration: none;
+            margin-bottom: 14px;
+            transition: color 0.3s;
+        }
+        .footer-col a:hover { color: white; }
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        .footer-logo-text {
+            font-size: 32px;
+            font-weight: 700;
+            color: white;
+        }
+        .footer-social {
+            display: flex;
+            gap: 16px;
+            margin-top: 30px;
+        }
+        .footer-social a {
+            width: 44px;
+            height: 44px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+        .footer-social a:hover {
+            background: var(--gold);
+            color: #111827;
+            transform: scale(1.1);
+        }
+        .footer-bottom {
+            background: #0a0f1c;
+            text-align: center;
+            padding: 30px 20px;
+            color: #64748b;
+            font-size: 14px;
+        }
+        /* Responsive */
+        @media (max-width: 991px) {
+            .hero-container, .support-container, .testimonial-container {
+                grid-template-columns: 1fr;
+            }
+            .steps-grid, .founders-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+ 
+<nav id="navbar" aria-label="Primary">
+  <div class="nav-container">
+    <a href="" class="logo" aria-label="Nurture Box Edu home">
+      <img src="images/logo.png" alt="Nurture Box Edu" class="logo-wordmark" />
+    </a>
+
+    <div class="nav-menu" role="menubar" aria-label="Main menu">
+      <a href="index.html" class="nav-link" role="menuitem" tabindex="0">Home</a>
+      <a href="about.html" class="nav-link" role="menuitem" tabindex="0">About Us</a>
+
+      <div class="dropdown" data-open="false">
+        <button aria-haspopup="true" aria-expanded="false" class="focus-ring" id="subjects-toggle">
+          Courses <i class="fas fa-chevron-down" aria-hidden="true" style="font-size:12px;"></i>
+        </button>
+        <div class="dropdown-panel" role="menu" aria-labelledby="subjects-toggle">
+  <div class="dropdown-grid" role="group" aria-label="Subjects list">
+
+    <a href="courses.html#maths" role="menuitem">Mathematics</a>
+    <a href="courses.html#english" role="menuitem">English</a>
+    <a href="courses.html#ela" role="menuitem">ELA</a>
+    <a href="courses.html#science" role="menuitem">Science</a>
+    <a href="courses.html#history" role="menuitem">History</a>
+    <a href="courses.html#social" role="menuitem">Social Studies</a>
+    <a href="courses.html#elevenplus" role="menuitem">11+ Exam</a>
+    <a href="courses.html#ks2" role="menuitem">KS2 SATs</a>
+    <a href="courses.html#gcse" role="menuitem">GCSE</a>
+    <a href="courses.html#alevel" role="menuitem">A Level</a>
+    <a href="courses.html#sat" role="menuitem">SAT</a>
+    <a href="courses.html#gmas" role="menuitem">GMAS</a>
+    <a href="courses.html#kangaroo" role="menuitem">Math Kangaroo</a>
+
+  </div>
+</div>
+      </div>
+
+      <a href="work.html" class="nav-link" role="menuitem" tabindex="0">How It Works</a>
+      <a href="policies.html" class="nav-link" role="menuitem" tabindex="0">Policies</a>
+      <a href="blog.html" class="nav-link" role="menuitem" tabindex="0">Blog</a>
+    </div>
+
+    <div class="nav-utilities">
+      <a href="trial.html" class="cta" aria-label="Book a Free Trial"><i class="fab fa-whatsapp" aria-hidden="true"></i> Book a Free Trial</a>
+    </div>
+
+    <button id="hamburger" class="hamburger" aria-label="Open menu" aria-expanded="false">
+      <i class="fas fa-bars" aria-hidden="true"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE / TABLET OFF-CANVAS DRAWER -->
+<div id="mobile-drawer" class="mobile-drawer" data-open="false" aria-hidden="true">
+  <div class="mobile-backdrop" id="mobile-backdrop" tabindex="-1"></div>
+
+  <aside class="mobile-panel" role="dialog" aria-modal="true" aria-label="Mobile menu">
+    <header class="mobile-panel-header">
+      <!-- ONLY logo image here as requested -->
+      <a href="#" class="mobile-logo-link" aria-label="Nurture Box Edu home">
+        <img src="images/logo.png" alt="Nurture Box Edu" class="mobile-logo" />
+      </a>
+      <button id="mobile-close" class="mobile-close" aria-label="Close menu"><i class="fas fa-times" aria-hidden="true"></i></button>
+    </header>
+
+    <nav class="mobile-nav" role="menu" aria-label="Mobile main menu">
+      <!-- Top-level links: no icons, left aligned to the panel padding -->
+      <a class="mobile-link" href="index.html" role="menuitem" tabindex="0">Home</a>
+      <a class="mobile-link" href="about.html" role="menuitem" tabindex="0">About Us</a>
+
+      <!-- Courses accordion: icons only inside the dropdown items -->
+      <div class="mobile-accordion">
+        <button class="mobile-accordion-toggle" aria-expanded="false" aria-controls="m-subjects" id="m-subjects-toggle">
+          <span class="toggle-label">Courses</span>
+          <span class="chev" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+        </button>
+<div id="m-subjects" class="mobile-sublist" role="group" aria-labelledby="m-subjects-toggle" aria-hidden="true">
+
+  <a class="mobile-sublink" href="courses.html#maths">
+    <span class="sublink-icon"><i class="fas fa-calculator"></i></span> Mathematics
+  </a>
+
+  <a class="mobile-sublink" href="courses.html#english">
+    <span class="sublink-icon"><i class="fas fa-book-open"></i></span> English
+  </a>
+
+  <a class="mobile-sublink" href="courses.html#ela">
+    <span class="sublink-icon"><i class="fas fa-pen-nib"></i></span> ELA
+  </a>
+
+  <a class="mobile-sublink" href="courses.html#science">
+    <span class="sublink-icon"><i class="fas fa-flask"></i></span> Science
+  </a>
+
+  <a class="mobile-sublink" href="courses.html#history">
+    <span class="sublink-icon"><i class="fas fa-landmark"></i></span> History
+  </a>
+
+  <a class="mobile-sublink" href="courses.html#social">
+    <span class="sublink-icon"><i class="fas fa-users"></i></span> Social Studies
+  </a>
+
+  <a class="mobile-sublink" href="courses.html#elevenplus">
+    <span class="sublink-icon"><i class="fas fa-graduation-cap"></i></span> 11+ Exam
+  </a>
+
+  <a class="mobile-sublink" href="courses.html#ks2">
+    <span class="sublink-icon"><i class="fas fa-clipboard-list"></i></span> KS2 SATs
+  </a>
+
+  <a class="mobile-sublink" href="courses.html#gcse">
+    <span class="sublink-icon"><i class="fas fa-award"></i></span> GCSE
+  </a>
+
+  <a class="mobile-sublink" href="courses.html#alevel">
+    <span class="sublink-icon"><i class="fas fa-university"></i></span> A Level
+  </a>
+
+  <a class="mobile-sublink" href="courses.html#sat">
+    <span class="sublink-icon"><i class="fas fa-file-signature"></i></span> SAT
+  </a>
+
+  <a class="mobile-sublink" href="courses.html#gmas">
+    <span class="sublink-icon"><i class="fas fa-chalkboard-teacher"></i></span> GMAS
+  </a>
+
+  <a class="mobile-sublink" href="courses.html#kangaroo">
+    <span class="sublink-icon"><i class="fas fa-paw"></i></span> Math Kangaroo
+  </a>
+
+</div>
+      </div>
+
+      <a class="mobile-link" href="work.html" role="menuitem" tabindex="0">How It Works</a>
+      <a class="mobile-link" href="policies.html" role="menuitem" tabindex="0">Policies</a>
+      <a class="mobile-link" href="blog.html" role="menuitem" tabindex="0">Blog</a>
+
+      <!-- Book a Free Trial placed directly under all links, full-width and left-aligned -->
+      <div class="mobile-cta-wrap">
+        <a href="trial.html" class="mobile-cta" aria-label="Book a Free Trial (mobile)"><i class="fab fa-whatsapp" aria-hidden="true"></i> Book a Free Trial</a>
+      </div>
+    </nav>
+
+    <!-- footer removed phones block as requested -->
+  </aside>
+</div>
+
+<style>
+:root{
+  --royal-purple: #5b21b6;
+  --burnt-orange: #ff7a18;
+  --muted: #6b7280;
+  --panel-bg: #ffffff;
+}
+
+/* top-level nav container */
+.nav-container{ max-width:1200px; margin:0 auto; padding:18px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.logo-wordmark{ height:56px; width:auto; object-fit:contain; transition:height .18s ease; }
+
+.hamburger{ display:none; width:44px; height:44px; border-radius:10px; align-items:center; justify-content:center; cursor:pointer; background:linear-gradient(180deg, rgba(91,33,182,0.06), rgba(91,33,182,0.03)); border:1px solid rgba(91,33,182,0.06); color:var(--royal-purple); }
+
+/* MOBILE DRAWER STYLES */
+.mobile-drawer{ position:fixed; inset:0; display:none; z-index:99999; font-family:inherit; }
+.mobile-backdrop{ position:absolute; inset:0; background:rgba(2,6,23,0.42); opacity:0; transition:opacity .18s ease; }
+/* Default (Desktop) */
+.logo-wordmark {
+  height: clamp(60px, 15vw, 190px) !important;
+  width: auto !important;
+  max-width: 520px !important;
+  display: block !important;
+  object-fit: contain !important;
+  vertical-align: middle !important;
+  flex-shrink: 0 !important;
+}
+
+/* Phones */
+@media screen and (max-width: 480px) {
+  .logo-wordmark {
+    height: clamp(140px, 30vw, 200px) !important;
+    max-width: 420px !important;
+    width: auto !important;
+  }
+}
+
+/* iPad / Tablets */
+@media screen and (min-width: 481px) and (max-width: 1024px) {
+  .logo-wordmark {
+    height: clamp(160px, 26vw, 220px) !important;
+    max-width: 500px !important;
+    width: auto !important;
+  }
+}
+.mobile-panel{
+  position:fixed;
+  right:0;
+  top:0;
+  height:100vh;
+  width:380px;
+  max-width:92%;
+  background:var(--panel-bg);
+  box-shadow:-28px 8px 60px rgba(2,6,23,0.18);
+  transform:translateX(18%);
+  transition:transform .24s cubic-bezier(.2,.9,.2,1);
+  padding:22px 18px; /* left padding controls where links align */
+  overflow:auto;
+  border-top-left-radius:14px;
+  border-bottom-left-radius:14px;
+}
+
+/* show states */
+.mobile-drawer[data-open="true"]{ display:block; }
+.mobile-drawer[data-open="true"] .mobile-backdrop{ opacity:1; }
+.mobile-drawer[data-open="true"] .mobile-panel{ transform:translateX(0); }
+
+/* header */
+.mobile-panel-header{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:12px; border-bottom:1px solid #eef2f6; }
+.mobile-logo{ display:block; width:160px; height:auto; object-fit:contain; }
+
+/* close button */
+.mobile-close{ width:44px; height:44px; display:flex; align-items:center; justify-content:center; border-radius:10px; background:#f3f4f6; border:0; cursor:pointer; }
+
+/* NAV LINKS - LEFT ALIGNED */
+.mobile-nav{ display:flex; flex-direction:column; gap:6px; margin-top:16px; padding:12px 0 8px 0; } /* no left padding so anchors start at panel's left padding */
+.mobile-link{
+  display:block;
+  text-decoration:none;
+  padding:12px 8px;   /* small horizontal padding but left edge aligned with panel */
+  border-radius:10px;
+  font-weight:700;
+  color:#0f172a;
+  background:transparent;
+  transition: all .14s ease;
+  text-align:left;
+  width:100%;
+}
+.mobile-link:hover, .mobile-link:focus{
+  transform:translateX(6px);
+  color:var(--royal-purple);
+  background:linear-gradient(90deg, rgba(91,33,182,0.04), rgba(255,122,24,0.02));
+  outline:none;
+}
+
+/* =========================
+   IMPROVED COURSES SUBLIST
+   Keeps perfect left-alignment and smooth open/close animation.
+   ========================= */
+.mobile-accordion { width:100%; }
+.mobile-accordion-toggle{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  gap:12px;
+  background:transparent;
+  border:0;
+  padding:12px 8px;           /* match mobile-link padding for perfect alignment */
+  border-radius:10px;
+  font-weight:700;
+  cursor:pointer;
+  color:#0f172a;
+}
+.mobile-accordion-toggle .toggle-label{ flex:1; text-align:left; } /* keep label flush left */
+.mobile-accordion-toggle .chev{ transition: transform .18s ease; color:var(--muted);}
+
+/* animated collapse: default closed */
+.mobile-sublist{
+  display:block; /* always in flow — visibility controlled via max-height for animation */
+  margin-top:6px;
+  padding:0;
+  border-radius:8px;
+  background:transparent;
+  border-left:4px solid rgba(91,33,182,0.06); /* subtle visual connection to parent */
+  box-sizing:border-box;
+  max-height:0;
+  overflow:hidden;
+  transition: max-height .28s ease, padding .18s ease;
+}
+
+/* when opened, we set aria-hidden="false" and JS sets max-height to scrollHeight */
+.mobile-sublist[aria-hidden="false"]{
+  padding:8px 6px 10px 6px;
+}
+
+/* sublink: aligned to the same left gutter as top-level links */
+.mobile-sublink{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:10px 8px 10px 18px; /* left padding keeps text aligned under main link label */
+  margin:0;
+  border-radius:8px;
+  text-decoration:none;
+  color:var(--muted);
+  font-weight:600;
+  background:transparent;
+  transition: all .14s ease;
+  width:100%;
+}
+.mobile-sublink .sublink-icon{
+  width:28px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--royal-purple);
+  font-size:14px;
+  margin-left:0;
+}
+.mobile-sublink:hover, .mobile-sublink:focus{
+  transform:translateX(6px);
+  color:var(--burnt-orange);
+  background:rgba(91,33,182,0.02);
+}
+
+/* Book CTA directly under links (full width) */
+.mobile-cta-wrap{ margin-top:12px; padding-top:10px; border-top:1px solid #eef2f6; }
+.mobile-cta{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  justify-content:center;
+  background:linear-gradient(90deg,var(--royal-purple),var(--burnt-orange));
+  color:#fff;
+  padding:14px 16px;
+  font-weight:800;
+  border-radius:12px;
+  text-decoration:none;
+  width:100%;
+  box-shadow:0 8px 24px rgba(91,33,182,0.08);
+}
+
+/* responsive: show hamburger and enlarge logo at tablet/phone widths */
+@media (max-width:1024px){
+  .nav-menu{ display:none; }
+  .nav-utilities{ display:none; }
+  .hamburger{ display:flex; }
+  .logo-wordmark{ height:84px; max-width:420px; }   /* increased logo size on tablet */
+  .mobile-logo{ width:180px; }
+}
+@media (max-width:420px){
+  .logo-wordmark{ height:96px; max-width:360px; }
+  .mobile-panel{ width:94%; padding:18px 14px; }
+  .mobile-logo{ width:150px; }
+}
+</style>
+
+<script>
+/* Mobile drawer & Courses accordion (fragment) — improved behavior for the Courses sublist */
+const drawer = document.getElementById('mobile-drawer');
+const backdrop = document.getElementById('mobile-backdrop');
+const hamburger = document.getElementById('hamburger');
+const mobileClose = document.getElementById('mobile-close');
+const accordionToggle = document.getElementById('m-subjects-toggle');
+const mobileSublist = document.getElementById('m-subjects');
+const focusableSelector = '.mobile-panel a, .mobile-panel button';
+
+/* open/close */
+function openDrawer(){
+  drawer.setAttribute('data-open','true');
+  drawer.setAttribute('aria-hidden','false');
+  hamburger.setAttribute('aria-expanded','true');
+  const f = drawer.querySelector(focusableSelector);
+  if (f) f.focus();
+  document.addEventListener('keydown', onKeydown);
+  document.addEventListener('focus', trapFocus, true);
+}
+function closeDrawer(){
+  drawer.setAttribute('data-open','false');
+  drawer.setAttribute('aria-hidden','true');
+  hamburger.setAttribute('aria-expanded','false');
+  // close the accordion when closing drawer for predictable state
+  if (accordionToggle) accordionToggle.setAttribute('aria-expanded','false');
+  if (mobileSublist){ mobileSublist.setAttribute('aria-hidden','true'); mobileSublist.style.maxHeight = '0px'; }
+  hamburger.focus();
+  document.removeEventListener('keydown', onKeydown);
+  document.removeEventListener('focus', trapFocus, true);
+}
+
+/* handlers */
+if (hamburger) hamburger.addEventListener('click', ()=>{ const open = drawer.getAttribute('data-open') === 'true'; open ? closeDrawer() : openDrawer(); });
+if (mobileClose) mobileClose.addEventListener('click', closeDrawer);
+if (backdrop) backdrop.addEventListener('click', closeDrawer);
+function onKeydown(e){ if (e.key === 'Escape') closeDrawer(); }
+function trapFocus(e){
+  if (!drawer || drawer.getAttribute('data-open') !== 'true') return;
+  if (!drawer.contains(e.target)){
+    e.stopPropagation();
+    const f = drawer.querySelector(focusableSelector);
+    if (f) f.focus();
+  }
+}
+
+/* Improved accordion toggle: smooth height animation and aligned layout */
+if (accordionToggle && mobileSublist){
+  // helper to open/close with animation
+  function setSublistOpen(open){
+    accordionToggle.setAttribute('aria-expanded', String(open));
+    mobileSublist.setAttribute('aria-hidden', String(!open));
+    if (open){
+      // allow content to determine height for smooth expansion
+      mobileSublist.style.maxHeight = mobileSublist.scrollHeight + 'px';
+      // rotate chevron visually
+      accordionToggle.querySelector('.chev').style.transform = 'rotate(-180deg)';
+    } else {
+      mobileSublist.style.maxHeight = '0px';
+      accordionToggle.querySelector('.chev').style.transform = '';
+    }
+  }
+
+  // click handler
+  accordionToggle.addEventListener('click', ()=>{
+    const isOpen = accordionToggle.getAttribute('aria-expanded') === 'true';
+    setSublistOpen(!isOpen);
+  });
+
+  // keyboard activate
+  accordionToggle.addEventListener('keydown', (e)=>{ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); accordionToggle.click(); } });
+
+  // initialize closed
+  setSublistOpen(false);
+
+  // when images/fonts change size, re-calc max-height if open
+  window.addEventListener('resize', ()=>{
+    if (mobileSublist.getAttribute('aria-hidden') === 'false'){
+      mobileSublist.style.maxHeight = mobileSublist.scrollHeight + 'px';
+    } else {
+      mobileSublist.style.maxHeight = '0px';
+    }
+
+    // on desktop resize, fully reset drawer/accordion states
+    if (window.innerWidth > 1024){
+      closeDrawer();
+    }
+  });
+}
+
+/* initial states */
+document.addEventListener('DOMContentLoaded', ()=>{
+  if (drawer){ drawer.setAttribute('data-open','false'); drawer.setAttribute('aria-hidden','true'); }
+  if (accordionToggle) accordionToggle.setAttribute('aria-expanded','false');
+  if (mobileSublist){ mobileSublist.setAttribute('aria-hidden','true'); mobileSublist.style.maxHeight = '0px'; }
+});
+</script>
+
+<!-- ==================== JAVASCRIPT (THIS IS WHAT WAS MISSING!) ==================== -->
+<script>
+   // === DROPDOWN FUNCTIONALITY ===
+   (function(){
+       const dropdowns = document.querySelectorAll('.dropdown');
+       dropdowns.forEach(drop => {
+           const btn = drop.querySelector('button');
+           const panel = drop.querySelector('.dropdown-panel');
+
+           function setOpen(isOpen) {
+               drop.setAttribute('data-open', isOpen ? 'true' : 'false');
+               btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+           }
+
+           // Hover
+           drop.addEventListener('mouseenter', () => setOpen(true));
+           drop.addEventListener('mouseleave', () => setOpen(false));
+
+           // Click toggle
+           btn.addEventListener('click', (e) => {
+               e.stopImmediatePropagation();
+               const isOpen = drop.getAttribute('data-open') === 'true';
+               setOpen(!isOpen);
+           });
+
+           // Keyboard support
+           btn.addEventListener('keydown', (e) => {
+               if (e.key === 'Escape') setOpen(false);
+           });
+       });
+   })();
+
+   // Optional: close dropdown when clicking outside
+   document.addEventListener('click', (e) => {
+       if (!e.target.closest('.dropdown')) {
+           document.querySelectorAll('.dropdown').forEach(d => {
+               d.setAttribute('data-open', 'false');
+           });
+       }
+   });
+</script><style>
+  /* HERO with a soft "burble" (organic blob) behind the collage */
+  .hero {
+    --light-bg: #f1eefd;
+    --royal-purple: #6b4aff;
+    --pink-accent: #ff3fc1;
+    --cyan-accent: #2fd1ff;
+    --burnt-orange: #ea580c;
+    --border-radius: 28px;
+    --border-size: 12px;
+    background: var(--light-bg);
+    padding: 120px 0 100px;
+    position: relative;
+    overflow: hidden;
+  }
+  /* keep the soft purple band but remove the thin line (we'll use a burble instead) */
+  .hero::before{
+    content:"";
+    position:absolute;
+    left:-15%;
+    top:6%;
+    width:140%;
+    height:56%;
+    background: linear-gradient(90deg, rgba(123,97,255,0.14) 0%, rgba(124,58,237,0.10) 30%, rgba(255,63,193,0.05) 70%, rgba(255,255,255,0) 100%);
+    transform: rotate(-12deg);
+    border-radius: 48%;
+    filter: blur(28px) saturate(1.05);
+    z-index: 0;
+    pointer-events: none;
+  }
+  /* NEW: organic burble (replace the thin line) */
+  .hero-burble{
+    position: absolute;
+    right: 6%;
+    top: 12%;
+    width: 520px;
+    height: 360px;
+    pointer-events: none;
+    z-index: 1;
+    transform: rotate(-10deg);
+    filter: blur(6px) saturate(1.05);
+    /* Multiple radial gradients combined with an irregular border radius to form an organic "burble" */
+    background:
+      radial-gradient(40% 48% at 22% 30%, rgba(124,58,237,0.95) 0%, rgba(124,58,237,0.85) 22%, rgba(255,63,193,0.32) 52%, rgba(255,63,193,0.12) 70%, rgba(255,255,255,0) 100%),
+      radial-gradient(30% 30% at 78% 72%, rgba(47,209,255,0.55) 0%, rgba(47,209,255,0.18) 35%, rgba(124,58,237,0.05) 60%, rgba(255,255,255,0) 100%);
+    border-radius: 50% 45% 60% 40% / 48% 50% 40% 55%;
+    opacity: 0.95;
+  }
+  /* subtle smaller accent burble (over the collage) */
+  .hero-burble--small{
+    position: absolute;
+    right: 18%;
+    top: 56%;
+    width: 120px;
+    height: 120px;
+    z-index: 2;
+    transform: rotate(-6deg);
+    filter: blur(2px) saturate(1.1);
+    background: radial-gradient(circle at 30% 30%, rgba(255,63,193,0.92) 0%, rgba(123,97,255,0.88) 38%, rgba(124,58,237,0.18) 70%, rgba(255,255,255,0) 100%);
+    border-radius: 28% 72% 62% 38% / 56% 48% 52% 44%;
+    pointer-events:none;
+  }
+  /* layout container sits above decorative shapes */
+  .hero-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    z-index: 3; /* higher than burble so text + collage are above */
+  }
+  .hero-text h1 {
+    font-size: 58px;
+    line-height: 1.05;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 24px;
+  }
+  .hero-text p {
+    font-size: 24px;
+    color: #4b5563;
+    margin-bottom: 40px;
+    max-width: 520px;
+  }
+  .hero-buttons { display:flex; gap:16px; flex-wrap:wrap; }
+  .btn-primary{
+    background: var(--royal-purple);
+    color:white; padding:18px 42px; border-radius:9999px; font-size:18px; font-weight:600; text-decoration:none;
+    display:inline-flex; align-items:center; gap:12px; transition: transform .28s ease, box-shadow .28s ease;
+  }
+  .btn-primary:hover{ transform: translateY(-4px); box-shadow: 0 12px 30px rgba(107,74,255,0.18); }
+  .btn-secondary{
+    background:transparent; color:#1f2937; border:2px solid #1f2937; padding:18px 42px; border-radius:9999px;
+    font-size:18px; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:12px;
+  }
+  
+      .trust-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;           /* was 48px — smaller spacing between items */
+    margin-top: 32px;
+    padding: 18px 40px;
+    background: linear-gradient(90deg, rgba(212,175,55,0.08), rgba(91,33,182,0.06));
+    border-radius: 9999px;
+    border: 1px solid rgba(212,175,55,0.25);
+    box-shadow: 0 10px 30px rgba(91,33,182,0.08);
+    /* keep width: fit-content if you want it only as wide as content */
+}
+.trust-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;           /* was 12px — icon and text are closer */
+    font-weight: 700;
+    font-size: 15.5px;
+    color: #334155;
+    white-space: nowrap; /* optional */
+}
+        .trust-item i {
+            color: var(--gold);
+            font-size: 22px;
+            animation: checkPop 1.8s ease forwards;
+        }
+        @keyframes checkPop {
+            0% { transform: scale(0.6); opacity: 0; }
+            60% { transform: scale(1.3); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+  /* COLLAGE: container and image styles */
+  .hero-collage { position: relative; height: 620px; z-index: 4; }
+  .collage-image {
+    position: absolute;
+    overflow: hidden;
+    border: var(--border-size) solid #fff;
+    border-radius: var(--border-radius);
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+    transition: transform 0.6s ease;
+    background: #eee;
+    will-change: transform;
+  }
+  .collage-image img { display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
+  .collage-image:hover{ transform: scale(1.04); }
+  /* positions (tweak if needed) */
+  .collage-1 { top: 40px; right: 80px; width: 340px; aspect-ratio: 700 / 520; z-index:6; }
+  .collage-2 { bottom: 80px; left: 40px; width: 320px; aspect-ratio: 600 / 500; transform: rotate(-8deg); z-index:7; }
+  .collage-3 { bottom: 20px; right: 180px; width: 260px; aspect-ratio: 500 / 420; transform: rotate(6deg); z-index:6; }
+  /* badge sits above images */
+  .collage-badge { position:absolute; bottom:220px; left:50%; transform:translateX(-50%); background:white; padding:24px 36px; border-radius:28px; box-shadow: 0 18px 44px rgba(91,33,182,0.12); z-index:8; text-align:center; }
+  .badge-number { font-size:62px; font-weight:700; color:var(--burnt-orange); line-height:1; }
+  /* responsive tweaks */
+  @media (max-width:1000px){
+    .hero-container{ grid-template-columns: 1fr; gap:40px; padding: 0 20px; }
+    .hero-collage{ height:420px; }
+    .collage-1{ right:40px; top:20px; width:280px; }
+    .collage-2{ left:20px; bottom:20px; width:220px; transform: rotate(-6deg); }
+    .collage-3{ right:90px; bottom:10px; width:200px; transform: rotate(4deg); }
+    .hero-burble{ right: 2%; top: 6%; width: 420px; height: 300px; transform: rotate(-8deg); filter: blur(8px); }
+    .hero-burble--small{ right: 12%; top: 64%; width: 84px; height: 84px; }
+  }
+  @media (max-width:520px){
+    .hero-text h1{ font-size:32px; }
+    .hero-collage{ display:none; } /* hide collage on very small screens for clarity */
+    .hero{ padding:56px 0; }
+  }
+  /* respects reduced motion preference */
+  @media (prefers-reduced-motion: reduce){
+    .hero-burble, .hero-burble--small, .collage-image, .hero::before{ transition:none; transform:none; filter:none; }
+  }
+</style><!-- HERO: multi-burble background (paste into your page; no doctype) -->
+<style>
+  /* ---------- CONFIG / THEME ---------- */
+  .hero {
+    --light-bg: #f1eefd;
+    --purple-1: rgba(123,97,255,0.95);
+    --purple-2: rgba(124,58,237,0.88);
+    --pink: rgba(255,63,193,0.92);
+    --cyan: rgba(47,209,255,0.92);
+    --burble-blur: 6px;
+    --border-radius: 28px;
+    --border-size: 12px;
+    background: var(--light-bg);
+    /* moved the hero content up by reducing top padding */
+    padding: 60px 0 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  /* ---------- BURBLES (multiple, layered) ---------- */
+  /* container for decorative burbles so they are easy to manage */
+  .hero-burbles{
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .burble {
+    position: absolute;
+    pointer-events: none;
+    filter: blur(var(--burble-blur));
+    transform-origin: center;
+    border-radius: 50%;
+    mix-blend-mode: screen; /* soft additive blending */
+    opacity: 0.95;
+    will-change: transform, opacity;
+    transition: opacity .4s ease;
+  }
+  /* Large soft purple + pink layered burble (backmost) */
+  .burble--1{
+    width: 760px;
+    height: 420px;
+    left: -8%;
+    top: 4%;
+    background:
+      radial-gradient(60% 60% at 28% 36%, var(--purple-1) 0%, rgba(123,97,255,0.55) 28%, rgba(255,255,255,0) 60%),
+      radial-gradient(40% 40% at 78% 64%, var(--pink) 0%, rgba(255,63,193,0.28) 30%, rgba(255,255,255,0) 70%);
+    border-radius: 48% 42% 52% 48% / 50% 44% 56% 42%;
+    z-index: 1;
+    transform: rotate(-12deg) scale(1.02);
+  }
+  /* medium purple burble overlapping collage */
+  .burble--2{
+    width: 420px;
+    height: 320px;
+    right: 6%;
+    top: 12%;
+    background:
+      radial-gradient(52% 62% at 24% 28%, var(--purple-2) 0%, rgba(124,58,237,0.65) 24%, rgba(255,255,255,0) 60%),
+      radial-gradient(30% 24% at 82% 72%, var(--cyan) 0%, rgba(47,209,255,0.18) 40%, rgba(255,255,255,0) 80%);
+    border-radius: 46% 38% 60% 42% / 48% 56% 38% 52%;
+    z-index: 2;
+    transform: rotate(-8deg);
+  }
+  /* small pink accent burble */
+  .burble--3{
+    width: 160px;
+    height: 160px;
+    right: 18%;
+    top: 56%;
+    background: radial-gradient(circle at 28% 28%, var(--pink) 0%, rgba(255,63,193,0.44) 35%, rgba(255,255,255,0) 70%);
+    border-radius: 28% 72% 62% 38% / 56% 48% 52% 44%;
+    z-index: 3;
+    transform: rotate(-6deg);
+  }
+  /* cyan "spark" burble */
+  .burble--4{
+    width: 110px;
+    height: 110px;
+    left: 12%;
+    bottom: 28%;
+    background: radial-gradient(circle at 50% 50%, var(--cyan) 0%, rgba(47,209,255,0.42) 40%, rgba(255,255,255,0) 80%);
+    border-radius: 28% 32% 72% 68% / 48% 44% 58% 52%;
+    z-index: 3;
+    transform: rotate(10deg);
+    box-shadow: 0 10px 26px rgba(47,209,255,0.08);
+  }
+  /* tiny dot burbles for texture */
+  .burble--5{ width:48px; height:48px; right: 8%; bottom: 12%; background: radial-gradient(circle, rgba(124,58,237,0.92), rgba(124,58,237,0.62)); z-index:4; border-radius:18px; transform: rotate(6deg); }
+  .burble--6{ width:72px; height:72px; left: 20%; top: 22%; background: radial-gradient(circle, rgba(255,63,193,0.9), rgba(255,63,193,0.5)); z-index:2; border-radius:30px; transform: rotate(-20deg); }
+  /* subtle float animations to bring burbles to life */
+  @keyframes float-slow { 0% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-9px) rotate(-1deg); } 100% { transform: translateY(0) rotate(-2deg); } }
+  @keyframes float-medium { 0% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-6px) rotate(-4deg); } 100% { transform: translateY(0) rotate(-6deg); } }
+  @keyframes float-tiny { 0% { transform: translateY(0) rotate(6deg); } 50% { transform: translateY(-4px) rotate(8deg); } 100% { transform: translateY(0) rotate(6deg); } }
+  .burble--1 { animation: float-slow 12s ease-in-out infinite; }
+  .burble--2 { animation: float-medium 10s ease-in-out infinite; }
+  .burble--3 { animation: float-medium 9s ease-in-out infinite; }
+  .burble--4 { animation: float-tiny 8s ease-in-out infinite; }
+  .burble--5 { animation: float-tiny 7s ease-in-out infinite; }
+  .burble--6 { animation: float-slow 11s ease-in-out infinite; }
+  /* ---------- HERO CONTENT (above burbles) ---------- */
+  .hero-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    /* align content to start so text/buttons move up */
+    align-items: start;
+    position: relative;
+    z-index: 6; /* must be above burbles */
+  }
+  .hero-text h1 {
+    font-size: 54px;
+    line-height: 1.05;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 24px;
+  }
+  .hero-text p {
+    font-size: 24px;
+    color: #4b5563;
+    margin-bottom: 40px;
+    max-width: 520px;
+  }
+  .hero-buttons { display:flex; gap:16px; flex-wrap:wrap; }
+  .btn-primary{ background: var(--purple-2); color:white; padding:18px 42px; border-radius:9999px; font-size:18px; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:12px; transition: transform .28s ease, box-shadow .28s ease; }
+  .btn-primary:hover{ transform: translateY(-4px); box-shadow: 0 12px 30px rgba(107,74,255,0.18); }
+  .btn-secondary{ background:transparent; color:#1f2937; border:2px solid #1f2937; padding:18px 42px; border-radius:9999px; font-size:18px; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:12px; }
+  /* ---------- COLLAGE: reworked alignment, layering and polish ---------- */
+  .hero-collage {
+    position: relative;
+    height: 620px;
+    z-index: 7;
+    /* center the collage "stage" so offsets are relative to center */
+    display: block;
+    --stage-width: min(760px, 94%);
+    --stage-height: 460px;
+  }
+  /* All images are positioned from the gallery center for predictable overlap */
+  .hero-collage .collage-image {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform-origin: center;
+    overflow: hidden;
+    border-radius: var(--border-radius);
+    border: var(--border-size) transparent;
+    box-shadow: 0 30px 60px rgba(8, 10, 30, 0.18), 0 6px 18px rgba(0,0,0,0.08);
+    transition: transform 0.46s cubic-bezier(.2,.9,.2,1), box-shadow .36s ease, z-index .01s;
+    background: transparent;
+    will-change: transform;
+    /* subtle inner sheen */
+  }
+  .hero-collage .collage-image::after{
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(120deg, rgba(255,255,255,0.06), rgba(255,255,255,0));
+    mix-blend-mode: overlay;
+    opacity: .95;
+  }
+  /* Centered layout offsets (translate values are calculated from center) */
+  /* Primary (top-right) - moved up by increasing the negative Y offset */
+  .collage-1 {
+    width: 300px;
+    aspect-ratio: 700 / 520;
+    z-index: 9;
+    transform: translate(calc(-50% + 180px), calc(-50% - 180px)) rotate(-6deg);
+    transition-delay: 0s;
+  }
+  /* Secondary (bottom-left) - moved up (closer to center) by reducing the positive Y offset */
+  .collage-2 {
+    width: 330px;
+    aspect-ratio: 600 / 500;
+    z-index: 10;
+    transform: translate(calc(-50% - 180px), calc(-50% + 60px)) rotate(6deg);
+    transition-delay: .02s;
+  }
+  /* Accent (front/center-low) - moved up slightly to sit higher */
+  .collage-3 {
+    width: 280px;
+    aspect-ratio: 500 / 420;
+    z-index: 11;
+    transform: translate(calc(-50% - 10px), calc(-50% - 20px)) rotate(-2deg);
+    transition-delay: .04s;
+  }
+  /* hover: lift the hovered tile and gently push others back for depth */
+  .hero-collage .collage-image:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 40px 80px rgba(15, 18, 40, 0.24);
+    z-index: 999;
+  }
+  /* subtle parallax-like movement when hovering the collage area */
+  .hero-collage:hover .collage-1 { transform: translate(calc(-50% + 170px), calc(-50% - 188px)) rotate(-6.5deg) scale(1.01); }
+  .hero-collage:hover .collage-2 { transform: translate(calc(-50% - 190px), calc(-50% + 66px)) rotate(7deg) scale(.997); }
+  .hero-collage:hover .collage-3 { transform: translate(calc(-50% - 6px), calc(-50% - 16px)) rotate(-1.5deg) scale(1.02); }
+  /* badge: reposition and style for better readability and contrast */
+  .collage-badge {
+    position: absolute;
+    left: 50%;
+    top: calc(50% - 20px);
+    transform: translate(-50%, -170%);
+    background: linear-gradient(180deg, #ffffff, #fbfbfd);
+    padding: 18px 28px;
+    border-radius: 20px;
+    box-shadow: 0 16px 40px rgba(91,33,182,0.10);
+    z-index: 102;
+    text-align: center;
+    backdrop-filter: blur(6px) saturate(1.05);
+    border: 1px solid rgba(14,18,32,0.04);
+  }
+  /* badge number: make it friendly and succinct */
+  .badge-number {
+    font-size: 44px;
+    font-weight: 800;
+    color: #ea580c; /* keep your burnt orange */
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  /* small meta text */
+  .collage-badge div[style] {
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 6px;
+    color: #374151;
+    letter-spacing: 1px;
+  }
+  /* ACCESSIBILITY: focus states for keyboard users (badge and images) */
+  .collage-image:focus,
+  .collage-image img:focus {
+    outline: 3px solid rgba(107,74,255,0.14);
+    outline-offset: 6px;
+  }
+  /* ---------- BUTTON UPDATES: modern gradient, focus, and active ---------- */
+  .btn-primary {
+    background: linear-gradient(90deg, rgba(124,58,237,1) 0%, rgba(47,209,255,0.98) 100%);
+    color: white;
+    padding: 16px 34px;
+    border-radius: 9999px;
+    font-size: 17px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    box-shadow: 0 10px 30px rgba(107,74,255,0.12);
+    transition: transform .22s cubic-bezier(.2,.9,.2,1), box-shadow .22s ease, opacity .18s ease;
+  }
+  .btn-primary:hover { transform: translateY(-4px) scale(1.01); box-shadow: 0 18px 48px rgba(107,74,255,0.20); }
+  .btn-primary:active { transform: translateY(-1px) scale(.995); }
+  .btn-primary:focus-visible {
+    outline: 3px solid rgba(47,209,255,0.18);
+    outline-offset: 4px;
+    box-shadow: 0 18px 48px rgba(47,209,255,0.08);
+  }
+  /* subtle secondary button refactor to match */
+  .btn-secondary {
+    background: transparent;
+    color: #111827;
+    border: 2px solid rgba(17,24,39,0.12);
+    padding: 14px 32px;
+    border-radius: 9999px;
+    font-size: 16px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: background .18s ease, transform .18s ease;
+  }
+  .btn-secondary:hover { background: rgba(17,24,39,0.04); transform: translateY(-2px); }
+  .btn-secondary:focus-visible { outline: 3px solid rgba(124,58,237,0.12); outline-offset: 4px; }
+  /* ---------- RESPONSIVE TWEAKS (only for collage + buttons) ---------- */
+  @media (max-width:1000px){
+    .hero-collage { height: 460px; }
+    /* moved images up for medium screens */
+    .collage-1 { width: 300px; transform: translate(calc(-50% + 150px), calc(-50% - 120px)) rotate(-5deg); }
+    .collage-2 { width: 260px; transform: translate(calc(-50% - 150px), calc(-50% + 60px)) rotate(5deg); }
+    .collage-3 { width: 220px; transform: translate(calc(-50% - 6px), calc(-50% - 6px)) rotate(-1deg); }
+    .collage-badge { transform: translate(-50%, -200%); padding: 14px 22px; }
+    .btn-primary { padding: 14px 30px; font-size: 16px; }
+    .btn-secondary { padding: 12px 26px; font-size: 15px; }
+  }
+  @media (max-width:520px){
+    /* hide collage entirely on tiny screens (keeps hero readable) */
+    .hero-collage { display: none !important; }
+    .btn-primary, .btn-secondary { width: 100%; justify-content:center; }
+  }
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:1000px){
+    .hero-container{ grid-template-columns: 1fr; gap:40px; padding: 0 20px; }
+    .hero-collage{ height:420px; }
+    /* nudge these up compared to original so collage sits higher on smaller viewports */
+    .collage-1{ right:40px; top:8px; width:280px; }
+    .collage-2{ left:20px; bottom:40px; width:220px; transform: rotate(-6deg); }
+    .collage-3{ right:90px; bottom:10px; width:200px; transform: rotate(4deg); }
+    /* scale down/relocate burbles on smaller screens */
+    .burble--1{ left:-18%; top:0; width:520px; height:320px; transform: rotate(-10deg) scale(.9); filter: blur(8px); }
+    .burble--2{ right:4%; top:8%; width:320px; height:240px; }
+    .burble--3{ right:14%; top:56%; width:120px; height:120px; }
+    .burble--4{ left:6%; bottom:20%; width:84px; height:84px; }
+  }
+  @media (max-width:520px){
+    .hero-text h1{ font-size:32px; }
+    .hero-collage{ display:none; } /* hide collage on very small screens for clarity */
+    .hero{ padding:56px 0; }
+    .hero-burbles{ display:none; } /* reduce clutter on tiny screens */
+  }
+  /* ---------- ACCESSIBILITY: respect reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce){
+    .burble--1,
+    .burble--2,
+    .burble--3,
+    .burble--4,
+    .burble--5,
+    .burble--6 { animation: none !important; transition: none !important; }
+  }
+  /* ---- Stronger hero CTA override (paste after your existing CSS) ---- */
+.btn-primary-hero {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 44px;
+  font-size: 18.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  border-radius: 9999px;
+  border: 0;
+  color: #fff;
+  z-index: 20;
+  cursor: pointer;
+
+  /* bolder two-tone gradient */
+  background: linear-gradient(90deg, rgba(124,58,237,1)  100%);
+  box-shadow: 0 18px 50px rgba(107,74,255,0.28), 0 6px 18px rgba(47,209,255,0.08);
+  transform: translateZ(0);
+  transition: transform .22s cubic-bezier(.2,.9,.2,1), box-shadow .28s ease, opacity .18s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* subtle glow behind button for extra pop */
+.btn-primary-hero::after{
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  background: radial-gradient(60% 40% at 30% 20%, rgba(124,58,237,0.14), rgba(47,209,255,0.06) 45%, rgba(255,255,255,0) 70%);
+  filter: blur(10px) saturate(1.05);
+  z-index: -1;
+  opacity: 0.95;
+  pointer-events: none;
+}
+
+/* thin, animated shimmer that sweeps on hover */
+.btn-primary-hero::before{
+  content: "";
+  position: absolute;
+  top: -6%;
+  left: -70%;
+  width: 60%;
+  height: 112%;
+  transform: skewX(-20deg);
+  background: linear-gradient(90deg, rgba(255,255,255,0.18), rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  opacity: 0;
+  z-index: 2;
+  transition: left .65s cubic-bezier(.2,.9,.2,1), opacity .18s ease;
+  pointer-events: none;
+}
+
+/* hover/active */
+.btn-primary-hero:hover{
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 30px 80px rgba(107,74,255,0.34), 0 10px 28px rgba(47,209,255,0.12);
+}
+.btn-primary-hero:hover::before{
+  left: 150%;
+  opacity: 1;
+}
+
+/* stronger keyboard focus */
+.btn-primary-hero:focus-visible{
+  outline: 4px solid rgba(47,209,255,0.18);
+  outline-offset: 6px;
+  box-shadow: 0 28px 64px rgba(47,209,255,0.14), 0 10px 30px rgba(124,58,237,0.12);
+}
+
+/* small "FREE" badge inside CTA — eye-catching but unobtrusive */
+.btn-cta-badge{
+  display:inline-block;
+  margin-left:8px;
+  font-size:12px;
+  font-weight:900;
+  padding:6px 8px;
+  border-radius:999px;
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  box-shadow: inset 0 -2px 6px rgba(0,0,0,0.12);
+}
+
+/* slightly de-emphasize secondary so the primary reads as main action */
+.btn-secondary {
+  opacity: 0.96;
+  transform: translateZ(0);
+  transition: transform .18s ease, opacity .18s ease, box-shadow .18s ease;
+  border: 2px solid rgba(17,24,39,0.10);
+}
+.btn-secondary:hover{ transform: translateY(-2px); opacity: 1; }
+
+/* Respect reduced motion — disable shimmer & floating transforms */
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary-hero,
+  .btn-primary-hero::before { transition: none !important; transform: none !important; }
+  .btn-primary-hero::before { display:none; }
+}
+
+/* small responsive tweak — keep button full width on narrow screens */
+@media (max-width:520px){
+  .btn-primary-hero, .btn-secondary { width:100%; justify-content:center; padding-left: 18px; padding-right:18px; }
+  .btn-cta-badge { display:inline-block; margin-left:10px; }
+}
+
+</style>
+<section class="hero" aria-label="Hero — Nurture Box Edu">
+  <!-- BURBLES: multiple decorative organic shapes -->
+  <div class="hero-burbles" aria-hidden="true">
+    <div class="burble burble--1"></div>
+    <div class="burble burble--2"></div>
+    <div class="burble burble--3"></div>
+    <div class="burble burble--4"></div>
+    <div class="burble burble--5"></div>
+    <div class="burble burble--6"></div>
+  </div>
+<div class="hero-container">
+  <div class="hero-text">
+  <h1 class="heading-font">Expert 1 on 1 Tutoring, Tailored for You</h1>
+<p style="margin:30px 0 40px;font-size:21px;color:#4b5563;">
+  Helping your child build confidence, succeed in exams and enjoy learning — from home.
+</p>
+<div class="hero-buttons">
+  <div class="hero-buttons">
+  <a href="trial.html" id="trialBtn" class="btn-primary btn-primary-hero" aria-label="Book a free trial — starts the signup flow">
+    <span class="btn-cta-text">Book a Free Trial</span>
+    <span class="btn-cta-badge" aria-hidden="true">FREE</span>
+  </a>
+  <a href="trial.html" class="btn-secondary">Learn More</a>
+</div>
+</div>
+    
+  </div>
+    <div class="hero-collage">
+      <div class="collage-image collage-1">
+        <img src="images/Set Learning Free_ Let kids’ curiosity run wild with classes and groups on any topic you can imagine_.jfif" alt="Student in hospital">
+      </div>
+      <div class="collage-image collage-2">
+        <img src="images/download.jfif" alt="Girl writing">
+      </div>
+      <div class="collage-image collage-3">
+        <img src="images/The Just-Right Mentoring Balance.jfif" alt="Boy studying">
+      </div>
+     
+    </div>
+  </div>
+</section>
+<!--
+  Paste this into your page where you want the Services section.
+  If you haven't already included Font Awesome, add this in your <head>:
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+-->
+<style>
+/* ---------- Services section (updated with bullet lists) ---------- */
+.nb-services-section {
+  --royal-purple: #6b4aff;
+  --gold: #d4af37;
+  --burnt-orange: #ea580c;
+  --section-bg: #f4f0ff;
+  --text: #0f1724;
+  --muted: #6b7280;
+  --radius: 20px;
+  --gap: 28px;
+  --max-width: 1200px;
+  --outer-margin: 24px;
+  --section-radius: 20px;
+
+  margin: 0 var(--outer-margin);
+  padding: 64px 16px 80px;
+  background:
+    radial-gradient(700px 260px at 12% 12%, rgba(107,74,255,0.06), transparent 8%),
+    radial-gradient(520px 180px at 86% 78%, rgba(212,175,55,0.04), transparent 6%),
+    var(--section-bg);
+  color: var(--text);
+  border-radius: var(--section-radius);
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(16,24,40,0.04);
+}
+
+/* layout & typography */
+.nb-services-container { max-width: var(--max-width); margin:0 auto; padding: 0 24px; }
+.nb-services-title { text-align:center; font-size:30px; line-height:1.05; margin:0 auto 18px; font-weight:700; color:var(--text); }
+.nb-services-intro { text-align:center; color:var(--muted); margin-bottom:28px; font-size:15px; }
+
+/* grid & cards */
+.nb-services-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:var(--gap); align-items:stretch; }
+.nb-service-card {
+  background: linear-gradient(180deg, rgba(255,255,255,1), rgba(250,250,250,1));
+  border-radius: var(--radius);
+  padding:24px;
+  position:relative;
+  overflow:hidden;
+  border: 1px solid rgba(15,23,42,0.04);
+  box-shadow: 0 8px 28px rgba(15,23,42,0.04);
+  transition: transform .28s cubic-bezier(.2,.9,.2,1), box-shadow .28s ease;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  min-height:300px; /* keep the height you love */
+}
+
+/* left accent */
+.nb-service-card::before{
+  content:"";
+  position:absolute;
+  left:0; top:0; bottom:0;
+  width:6px;
+  background: linear-gradient(180deg, rgba(107,74,255,0.18) 0%, rgba(212,175,55,0.12) 100%);
+  border-top-left-radius:var(--radius);
+  border-bottom-left-radius:var(--radius);
+}
+
+/* hover */
+.nb-service-card:hover,
+.nb-service-card:focus-within { transform: translateY(-10px); box-shadow: 0 18px 40px rgba(15,23,42,0.06); }
+
+/* icon box */
+.nb-service-head { display:flex; align-items:center; gap:16px; }
+.nb-service-icon {
+  width:56px; height:56px; border-radius:12px; display:inline-grid; place-items:center;
+  font-size:22px; flex-shrink:0; color: #fff; box-shadow: 0 8px 20px rgba(16,24,40,0.06);
+}
+.nb-service-icon[data-color="royal"] {
+  background: linear-gradient(135deg, var(--royal-purple) 0%, #4f36d6 100%);
+}
+.nb-service-icon[data-color="gold"] {
+  color: #0f1724;
+  background: linear-gradient(135deg, rgba(212,175,55,1) 0%, rgba(222,186,83,1) 100%);
+  box-shadow: 0 10px 26px rgba(212,175,55,0.08);
+}
+.nb-service-icon[data-color="orange"] {
+  background: linear-gradient(135deg, var(--burnt-orange) 0%, #ff934e 100%);
+}
+
+/* headings */
+.nb-service-card h3 { margin:0; font-size:18px; line-height:1.12; font-weight:700; color:var(--text); }
+
+/* ---------- NEW: styled list that fits inside card ---------- */
+/* The list is the flexible element that will take remaining space and scroll if needed — card height will NOT increase */
+.nb-service-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size:15px;
+  color: var(--muted);
+  line-height:1.5;
+  flex: 1 1 auto;        /* take available space inside the card */
+  overflow: auto;        /* keep card height fixed; scroll if content exceeds available space */
+  padding-right: 6px;    /* room for scrollbar */
+}
+
+/* custom bullet */
+.nb-service-list li {
+  position: relative;
+  padding-left: 28px;
+  margin: 0;
+  align-items: flex-start;
+  display:block;
+  word-wrap: break-word;
+}
+
+/* the decorative gradient dot bullet */
+.nb-service-list li::before{
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--royal-purple), var(--burnt-orange));
+  box-shadow: 0 3px 8px rgba(16,24,40,0.06);
+}
+
+/* course title inside each bullet row */
+.nb-service-list li b {
+  font-weight:700;
+  color: var(--text);
+  display:block;
+  margin-bottom:4px;
+  font-size:15px;
+}
+
+/* shorter summary style */
+.nb-service-list li p {
+  margin:0;
+  color: var(--muted);
+  font-size:14px;
+  line-height:1.45;
+}
+
+/* CTA button */
+.nb-view-services-btn {
+  display:inline-block; margin:24px auto 0;
+  background: linear-gradient(90deg, var(--royal-purple), var(--burnt-orange));
+  padding:12px 30px; border-radius:999px; color:var(--white); font-weight:700; text-decoration:none;
+  box-shadow: 0 12px 36px rgba(107,74,255,0.12); transition: transform .18s ease, box-shadow .18s ease;
+}
+.nb-view-services-btn:hover { transform: translateY(-4px); box-shadow: 0 18px 48px rgba(107,74,255,0.16); }
+.nb-view-services-btn:focus { outline: 3px solid rgba(212,175,55,0.16); outline-offset:4px; }
+
+/* accessibility focus */
+.nb-service-card a:focus, .nb-service-card button:focus, .nb-view-services-btn:focus {
+  outline: 3px solid rgba(107,74,255,0.12); outline-offset:6px;
+}
+
+/* responsive */
+@media (max-width:1000px){ .nb-services-grid{ grid-template-columns: repeat(2, 1fr) } }
+@media (max-width:640px){
+  .nb-services-title{ font-size:22px; margin-bottom:20px }
+  .nb-services-grid{ grid-template-columns: 1fr }
+  .nb-service-card{ padding:18px; min-height:300px } /* keep same height on mobile too */
+  .nb-service-icon{ width:48px; height:48px; font-size:20px; border-radius:10px }
+  .nb-view-services-btn{ width:100%; padding:14px; }
+  .nb-services-section { --outer-margin:12px; margin:0 var(--outer-margin); }
+}
+@media (prefers-reduced-motion: reduce){ .nb-service-card, .nb-view-services-btn{ transition:none } }
+</style>
+
+<section id="services" class="nb-services-section" aria-label="Services we offer">
+  <div class="nb-services-container">
+    <h2 class="nb-services-title">Everything Your Child Needs in One Place</h2>
+    <p class="nb-services-intro" aria-hidden="true">Personalised pathways covering academic tutoring, exam prep and creative tech skills.</p>
+
+    <div class="nb-services-grid" role="list">
+      <!-- CARD 1: Academic Tutoring -->
+      <article class="nb-service-card" role="listitem" aria-labelledby="nb-svc-tutoring">
+        <div class="nb-service-head">
+          <div class="nb-service-icon" data-color="royal" aria-hidden="true">
+            <span style="font-size:20px;line-height:1;">📚</span>
+          </div>
+          <div>
+            <h3 id="nb-svc-tutoring" class="heading-font">Academic Tutoring</h3>
+          </div>
+        </div>
+
+        <ul class="nb-service-list" aria-label="Academic Tutoring courses">
+          <li>
+            <b>Early Reading</b>
+            <p>Phonics-led reading practice and comprehension strategies for confident readers.</p>
+          </li>
+          <li>
+            <b>Maths Fundamentals</b>
+            <p>Number sense, arithmetic fluency and problem-solving for Key Stages 1–3.</p>
+          </li>
+          <li>
+            <b>English & Writing</b>
+            <p>Grammar, structured writing and essay technique to lift school performance.</p>
+          </li>
+          <li>
+            <b>One-to-One Booster</b>
+            <p>Targeted sessions to close gaps and build confidence in weak topics.</p>
+          </li>
+        </ul>
+      </article>
+
+      <!-- CARD 2: Exam Preparation -->
+      <article class="nb-service-card" role="listitem" aria-labelledby="nb-svc-exams">
+        <div class="nb-service-head">
+          <div class="nb-service-icon" data-color="gold" aria-hidden="true">
+            <span style="font-size:20px;line-height:1;">📝</span>
+          </div>
+          <div>
+            <h3 id="nb-svc-exams" class="heading-font">Exam Preparation</h3>
+          </div>
+        </div>
+
+        <ul class="nb-service-list" aria-label="Exam preparation courses">
+          <li>
+            <b>KS2 SATs</b>
+            <p>Focused practice for Key Stage 2 assessment tests (Year 6) — papers, timing and strategies.</p>
+          </li>
+          <li>
+            <b>11+ (Selective Entrance)</b>
+            <p>Exam techniques, mock papers and verbal/non-verbal reasoning practice for selective admissions.</p>
+          </li>
+          <li>
+            <b>GCSEs</b>
+            <p>Subject-specific revision plans, past-paper practice and exam technique for GCSE success.</p>
+          </li>
+          <li>
+            <b>SAT (US)</b>
+            <p>Evidence-based prep for the US SAT: reading, writing & maths practice and timing strategies.</p>
+          </li>
+          <li>
+            <b>Common Entrance & NAPLAN</b>
+            <p>Preparation and past-paper practice for regional/independent school exams (Common Entrance, NAPLAN).</p>
+          </li>
+        </ul>
+      </article>
+
+      <!-- CARD 3: Creative & Tech Skills -->
+      <article class="nb-service-card" role="listitem" aria-labelledby="nb-svc-creative">
+        <div class="nb-service-head">
+          <div class="nb-service-icon" data-color="orange" aria-hidden="true">
+            <span style="font-size:20px;line-height:1;">💻</span>
+          </div>
+          <div>
+            <h3 id="nb-svc-creative" class="heading-font">Creative &amp; Tech Skills</h3>
+          </div>
+        </div>
+
+        <ul class="nb-service-list" aria-label="Creative and tech courses">
+          <li>
+            <b>Coding Basics</b>
+            <p>Intro to programming (block & text) — projects that build logic and confidence.</p>
+          </li>
+          <li>
+            <b>Web Design</b>
+            <p>HTML/CSS fundamentals and practical web projects to showcase skills.</p>
+          </li>
+          <li>
+            <b>Graphic Design</b>
+            <p>Design principles, tools and portfolio pieces for creative learners.</p>
+          </li>
+          <li>
+            <b>Digital Project Labs</b>
+            <p>Mini-projects combining coding, design and presentation — great for portfolios and motivation.</p>
+          </li>
+        </ul>
+      </article>
+    </div>
+
+    <div style="text-align:center">
+      <a class="nb-view-services-btn" href="courses.html" role="button">View All Courses</a>
+    </div>
+  </div>
+</section><!-- Replace the entire how-section with this block -->
+<!-- REPLACE your old <section id="how" ...> block with this ENTIRE block -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="" crossorigin="anonymous">
+
+<style>
+  :root{
+    --royal-purple: #6b4aff;
+    --gold: #d4af37;
+    --burnt-orange: #ea580c;
+    --bg: #fffdfd;
+    --muted: #6b7280;
+    --text: #0f1724;
+    --card-border: rgba(15,23,36,0.06);
+    --card-radius: 14px;
+    --card-pad: 20px;
+    --marquee-speed-pxpersec: 80; /* adjust speed here (px/sec) */
+  }
+
+  /* SECTION WRAPPER */
+  .how-section.redesigned{
+    background: linear-gradient(180deg, #ffffff 0%, #fbfbfc 100%);
+    color: var(--text);
+    padding: 56px 20px;
+    overflow: hidden;
+  }
+  .how-container { max-width: 1200px; margin: 0 auto; text-align: center; padding: 0 20px; }
+
+  .how-title { font-size: 36px; margin: 0 0 8px; font-weight: 800; color:var(--text); }
+  .how-subtitle { margin: 6px auto 28px; color:var(--muted); max-width: 780px; font-size: 15.5px; }
+
+  /* MARQUEE WRAPPER */
+  .marquee-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    margin: 18px 0 0;
+    /* allow keyboard focus to pause the animation */
+    outline: none;
+  }
+
+  /* the track holds the sequence of cards, duplicated below in the markup for smooth looping */
+  .marquee-track {
+    display: flex;
+    gap: 20px;
+    align-items: stretch;
+    /* animation is set dynamically via --marquee-duration */
+    --marquee-duration: 12s;
+    animation: marquee var(--marquee-duration) linear infinite;
+    will-change: transform;
+  }
+
+  @keyframes marquee {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); } /* assumes duplicated content to create a seamless loop */
+  }
+
+  /* CARD (each how-to) */
+  .how-card {
+    flex: 0 0 auto; /* keep intrinsic width; don't shrink */
+    width: 320px;
+    min-width: 260px;
+    background: white;
+    border: 1px solid var(--card-border);
+    border-radius: var(--card-radius);
+    padding: var(--card-pad);
+    box-shadow: 0 10px 30px rgba(16,24,40,0.04);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .how-card:focus {
+    outline: 3px solid rgba(107,74,255,0.12);
+    outline-offset: 4px;
+  }
+
+  .how-icon {
+    width: 84px;
+    height: 84px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+    color: white;
+    box-shadow: 0 10px 30px rgba(16,24,40,0.08);
+  }
+  /* color variants for icons (you can reuse these classes on cards) */
+  .how-icon.purple { background: linear-gradient(135deg, var(--royal-purple), #4f36d6); }
+  .how-icon.orange { background: linear-gradient(135deg, var(--burnt-orange), #ff934e); }
+  .how-icon.gold   { background: linear-gradient(135deg, var(--gold), #e6c770); color:#0f1724; }
+  .how-icon.teal   { background: linear-gradient(135deg, #1fb6b1, #0ea5a4); }
+
+  .how-card h3 { margin: 6px 0 4px; font-size: 18px; color: var(--royal-purple); font-weight: 700; }
+  .how-card p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+
+  /* Small label under icon for clarity on narrow screens */
+  .how-card .how-label { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+  /* Hover visual */
+  .how-card:hover { transform: translateY(-4px); transition: transform 220ms ease; box-shadow: 0 20px 40px rgba(16,24,40,0.08); }
+
+  /* Controls (optional visible small buttons) */
+  .marquee-controls {
+    margin-top: 12px;
+    display:flex;
+    justify-content:center;
+    gap:10px;
+  }
+  .marquee-btn {
+    background: transparent;
+    border: 1px solid var(--card-border);
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .marquee-btn:focus { outline: 3px solid rgba(107,74,255,0.12); }
+
+  /* Responsive: reduce card width on narrow screens */
+  @media (max-width: 900px) {
+    .how-card { width: 280px; min-width: 230px; }
+    .how-icon { width: 72px; height: 72px; font-size: 28px; border-radius: 12px; }
+  }
+  @media (max-width: 640px) {
+    .how-card { width: 240px; min-width: 200px; padding:16px; }
+    .how-icon { width: 64px; height:64px; font-size:24px; }
+    .how-title { font-size: 28px; }
+    .how-subtitle { font-size: 14px; max-width: 360px; }
+  }
+
+  /* Accessibility: respect reduced motion — stop animation and allow manual scrolling */
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none !important; }
+    .marquee-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  }
+
+  /* Pause on hover / focus */
+  .marquee-wrapper:hover .marquee-track,
+  .marquee-wrapper:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* Minor visual polish for container */
+  .how-note { font-size:13px; color:var(--muted); margin-top:10px; }
+</style>
+
+<section id="how" class="how-section redesigned" aria-label="How Nurture Box Edu works">
+  <div class="how-container">
+    <h2 class="how-title heading-font">Simple, Effective, Personalised</h2>
+    <p class="how-subtitle">Three easy steps to personalised 1-on-1 tutoring that fits your child perfectly.</p>
+
+    <!-- MARQUEE: the .marquee-track content is duplicated in the HTML for a seamless loop -->
+    <div class="marquee-wrapper" tabindex="0" aria-roledescription="carousel" aria-label="Steps carousel — auto-scrolling">
+      <div class="marquee-track" id="marqueeTrack" aria-hidden="false">
+        <!-- Item 1 -->
+        <article class="how-card" tabindex="0" role="group" aria-label="Tell us about your child">
+          <div class="how-icon purple" aria-hidden="true"><i class="fa-solid fa-file-lines"></i></div>
+          <h3>Tell Us About Your Child</h3>
+          <p>Fill in our short form to share your child's learning needs, challenges, and goals — it takes less than 2 minutes.</p>
+        </article>
+
+        <!-- Item 2 -->
+        <article class="how-card" tabindex="0" role="group" aria-label="Book a free trial">
+          <div class="how-icon orange" aria-hidden="true"><i class="fa-solid fa-chalkboard-teacher"></i></div>
+          <h3>Book a Free Trial</h3>
+          <p>Schedule a free trial class at a time that works for your family. No pressure, no payment required.</p>
+        </article>
+
+        <!-- Item 3 -->
+        <article class="how-card" tabindex="0" role="group" aria-label="Get matched with the right tutor">
+          <div class="how-icon gold" aria-hidden="true"><i class="fa-solid fa-user-check"></i></div>
+          <h3>Get Matched with the Right Tutor</h3>
+          <p>We hand-pick the tutor best suited to your child's needs, curriculum, and personality.</p>
+        </article>
+
+        <!-- Item 4 -->
+        <article class="how-card" tabindex="0" role="group" aria-label="Watch them thrive">
+          <div class="how-icon teal" aria-hidden="true"><i class="fa-solid fa-seedling"></i></div>
+          <h3>Watch Them Thrive</h3>
+          <p>Personalised lessons built around your child's pace — where confidence grows and learning becomes fun again.</p>
+        </article>
+
+        <!-- Duplicate set for seamless loop (exact same order) -->
+        <article class="how-card" tabindex="0" aria-hidden="true">
+          <div class="how-icon purple" aria-hidden="true"><i class="fa-solid fa-file-lines"></i></div>
+          <h3>Tell Us About Your Child</h3>
+          <p>Fill in our short form to share your child's learning needs, challenges, and goals — it takes less than 2 minutes.</p>
+        </article>
+        <article class="how-card" tabindex="0" aria-hidden="true">
+          <div class="how-icon orange" aria-hidden="true"><i class="fa-solid fa-chalkboard-teacher"></i></div>
+          <h3>Book a Free Trial</h3>
+          <p>Schedule a free trial class at a time that works for your family. No pressure, no payment required.</p>
+        </article>
+        <article class="how-card" tabindex="0" aria-hidden="true">
+          <div class="how-icon gold" aria-hidden="true"><i class="fa-solid fa-user-check"></i></div>
+          <h3>Get Matched with the Right Tutor</h3>
+          <p>We hand-pick the tutor best suited to your child's needs, curriculum, and personality.</p>
+        </article>
+        <article class="how-card" tabindex="0" aria-hidden="true">
+          <div class="how-icon teal" aria-hidden="true"><i class="fa-solid fa-seedling"></i></div>
+          <h3>Watch Them Thrive</h3>
+          <p>Personalised lessons built around your child's pace — where confidence grows and learning becomes fun again.</p>
+        </article>
+      </div>
+    </div>
+
+</section>
+
+<script>
+  (function(){
+    const track = document.getElementById('marqueeTrack');
+    const wrapper = track.closest('.marquee-wrapper');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const playBtn = document.getElementById('playBtn');
+
+    // If reduced motion is requested, do nothing (CSS handles it).
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Compute duration based on half-width (we duplicated content), and desired px/sec speed.
+    function computeAndApplyDuration(){
+      // If reduced motion, skip configuring animation
+      if (reduced) {
+        track.style.animation = 'none';
+        wrapper.style.overflowX = 'auto';
+        return;
+      }
+
+      // total track width (contains both original + duplicate)
+      const totalWidth = track.scrollWidth;
+      // half width is the distance that we want to scroll
+      const halfWidth = totalWidth / 2;
+
+      // desired speed in px per second (tweakable via CSS var)
+      const root = getComputedStyle(document.documentElement);
+      const speedPxPerSec = parseFloat(root.getPropertyValue('--marquee-speed-pxpersec')) || 80;
+
+      // compute seconds needed to travel halfWidth
+      const secs = Math.max(6, (halfWidth / speedPxPerSec)); // clamp minimum duration to 6s
+
+      // apply CSS variable used by the animation
+      track.style.setProperty('--marquee-duration', secs + 's');
+    }
+
+    // Pause / play helpers
+    function pauseMarquee(){
+      track.style.animationPlayState = 'paused';
+      pauseBtn.style.display = 'none';
+      playBtn.style.display = '';
+    }
+    function playMarquee(){
+      track.style.animationPlayState = '';
+      pauseBtn.style.display = '';
+      playBtn.style.display = 'none';
+    }
+
+    // Wire up buttons
+    pauseBtn.addEventListener('click', function(){
+      pauseMarquee();
+      // keep focus visible
+      pauseBtn.focus();
+    });
+    playBtn.addEventListener('click', function(){
+      playMarquee();
+      playBtn.focus();
+    });
+
+    // Pause on focus/hover (keyboard and mouse)
+    wrapper.addEventListener('mouseover', () => { if(!reduced) pauseMarquee(); });
+    wrapper.addEventListener('mouseout', () => { if(!reduced) playMarquee(); });
+    wrapper.addEventListener('focusin', () => { if(!reduced) pauseMarquee(); });
+    wrapper.addEventListener('focusout', () => { if(!reduced) playMarquee(); });
+
+    // Recompute on load + resize (debounced)
+    let resizeTimer;
+    function onResize(){
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        computeAndApplyDuration();
+      }, 120);
+    }
+    window.addEventListener('load', computeAndApplyDuration);
+    window.addEventListener('resize', onResize);
+
+    // initial
+    computeAndApplyDuration();
+
+    // Make sure track has no accidental leftover paused state
+    track.style.animationPlayState = 'running';
+
+    // If user navigates with keyboard, pressing space on wrapper should toggle pause/play.
+    wrapper.addEventListener('keydown', (ev) => {
+      if (ev.code === 'Space') {
+        ev.preventDefault();
+        const isPaused = track.style.animationPlayState === 'paused' || getComputedStyle(track).animationPlayState === 'paused';
+        if (isPaused) playMarquee(); else pauseMarquee();
+      }
+    });
+
+  })();
+</script>
+<style>
+  
+  /* ====== Support section — smaller corner-only burbles ====== */
+  .support-section{
+    --light-bg: #f8fafc;
+    --max-width:1280px;
+    --gap:28px;
+    --burble-blur:6px;
+    --burble-opacity:0.88;
+    --pill-width:260px;
+    --image-max-height:420px;
+    --image-right-spacing:48px;
+    /* small burble sizes (adjustable) */
+    --burble-top-size: 260px 160px; /* width height */
+    --burble-bottom-size: 220px 160px;
+    background: var(--light-bg);
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  /* BURBLES container */
+  .support-burbles{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+  }
+  .support-burbles .burble{
+    position:absolute;
+    pointer-events:none;
+    filter: blur(var(--burble-blur));
+    mix-blend-mode: screen;
+    opacity: var(--burble-opacity);
+    border-radius: 48% 52% 40% 60% / 50% 44% 56% 50%;
+    will-change: transform, opacity;
+  }
+  /* small top-right burble (peeks from the edge) */
+  .burble--top{
+    right: calc(-6%); /* slight peek beyond edge */
+    top: calc(-6%);
+    width: calc(var(--burble-top-size, 260px) * 1);
+    height: calc((var(--burble-top-size, 260px) / 1.625));
+    /* using explicit gradients but small and subtle */
+    background: radial-gradient(60% 60% at 28% 36%, rgba(123,97,255,0.86) 0%, rgba(124,58,237,0.44) 28%, rgba(255,63,193,0.06) 60%);
+    transform: rotate(-10deg);
+    z-index:1;
+  }
+  /* smaller texture burble next to top-right */
+  .burble--top-accent{
+    right: 6%;
+    top: 10%;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle at 40% 40%, rgba(47,209,255,0.88) 0%, rgba(47,209,255,0.18) 40%, rgba(255,255,255,0) 80%);
+    transform: rotate(8deg);
+    z-index:2;
+  }
+  /* small bottom-right burble (peeks from the corner) */
+  .burble--bottom{
+    right: calc(-8%);
+    bottom: calc(-8%);
+    width: calc(var(--burble-bottom-size, 220px) * 1);
+    height: calc((var(--burble-bottom-size, 220px) / 1.375));
+    background: radial-gradient(circle at 30% 30%, rgba(124,58,237,0.86) 0%, rgba(47,209,255,0.12) 36%, rgba(255,255,255,0) 80%);
+    transform: rotate(6deg);
+    z-index:1;
+  }
+  /* slight float (very subtle), respects prefers-reduced-motion */
+  @keyframes floatTiny { 0%{ transform: translateY(0) } 50%{ transform: translateY(-6px) } 100%{ transform: translateY(0) } }
+  .burble--top{ animation: floatTiny 11s ease-in-out infinite; animation-delay: .2s; }
+  .burble--top-accent{ animation: floatTiny 9s ease-in-out infinite; animation-delay: .6s; }
+  .burble--bottom{ animation: floatTiny 10s ease-in-out infinite; animation-delay: .4s; }
+  @media (prefers-reduced-motion: reduce){ .burble--top, .burble--top-accent, .burble--bottom { animation: none; } }
+  /* ====== Layout (unchanged from your last version) ====== */
+  .support-container{
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 28px;
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items:center;
+    position: relative;
+    z-index: 6; /* content above burbles */
+  }
+  .support-text h2{
+    font-size:40px;
+    line-height:1.08;
+    margin-bottom:16px;
+    color:#0f172a;
+  }
+  .support-text p{
+    color:#475569;
+    margin-bottom:22px;
+    font-size:16.5px;
+    max-width: 58ch;
+  }.support-text .cta{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 16px;
+  border-radius: 999px;
+  background: transparent;
+  color: #0f172a;
+  font-weight:600;
+  text-decoration:none;
+  border: 1px solid rgba(15,23,42,0.06);
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+/* hover: subtle gradient background, slightly darker text, and stronger border */
+.support-text .cta:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(2,6,23,0.06);
+  background: linear-gradient(90deg, rgba(124,58,237,0.10), rgba(47,209,255,0.06));
+  color: #071133; /* slightly darker for contrast against the light gradient */
+  border-color: rgba(124,58,237,0.18);
+}
+/* keyboard accessibility: visible focus state */
+.support-text .cta:focus-visible{
+  outline: 3px solid rgba(124,58,237,0.12);
+  outline-offset: 4px;
+  background: linear-gradient(90deg, rgba(124,58,237,0.12), rgba(47,209,255,0.08));
+  color: #071133;
+}
+  .support-image-container{
+    position:relative;
+    display:block;
+    width:100%;
+    border-radius:18px;
+    overflow:visible;
+    margin-right: var(--image-right-spacing);
+  }
+  .support-image{
+    width:100%;
+    max-height: var(--image-max-height);
+    height: auto;
+    object-fit: cover;
+    border-radius:18px;
+    box-shadow: 0 30px 60px rgba(2,6,23,0.08);
+    display:block;
+  }
+  .support-tags{
+    position:absolute;
+    right: calc(var(--image-right-spacing) + 6px);
+    top:36px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    width: var(--pill-width);
+    pointer-events:auto;
+    z-index:8;
+  }
+  .support-pill{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background: linear-gradient(90deg,#fff,#fbfbff);
+    padding:12px 14px;
+    border-radius:999px;
+    box-shadow: 0 12px 30px rgba(2,6,23,0.08);
+    font-weight:600;
+    color:#0f172a;
+    font-size:14px;
+    text-decoration:none;
+    border:1px solid rgba(15,23,42,0.04);
+    transition: transform 180ms ease, box-shadow 180ms ease;
+    overflow:hidden; white-space:nowrap; text-overflow:ellipsis;
+  }
+  .support-pill i{
+    width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+    background: linear-gradient(135deg, rgba(91,33,182,0.12), rgba(234,88,12,0.06));
+    color:var(--royal-purple, #5b21b6);
+    flex-shrink:0;
+    font-size:14px;
+  }
+  .support-pill:hover, .support-pill:focus{
+    transform: translateY(-6px);
+    box-shadow: 0 22px 46px rgba(2,6,23,0.12);
+    outline: none;
+  }
+  .support-pill[aria-label]{ position:relative; }
+  .support-pill[aria-label]:hover::after,
+  .support-pill[aria-label]:focus::after{
+    content: attr(aria-label);
+    position:absolute;
+    right: calc(100% + 14px);
+    top:50%;
+    transform: translateY(-50%);
+    background: rgba(2,6,23,0.96);
+    color: #fff;
+    padding:8px 10px;
+    border-radius:8px;
+    font-size:13px;
+    white-space:nowrap;
+    box-shadow: 0 12px 30px rgba(2,6,23,0.18);
+    z-index:40;
+  }
+  @media (max-width:1100px){
+    .support-container{ grid-template-columns: 1fr; gap:32px; padding: 0 22px; }
+    .support-image-container{ margin-right: 0; order:2; }
+    .support-tags{ position: static; width:100%; flex-direction:row; flex-wrap:wrap; gap:10px; padding-top: 8px; justify-content:flex-start; }
+    .support-pill{ max-width: 48%; white-space:normal; }
+  }
+  @media (max-width:640px){
+    /* hide burbles entirely on very small screens */
+    .burble--top, .burble--top-accent, .burble--bottom { display:none; }
+    .support-text h2{ font-size:28px; }
+    .support-image{ max-height: 300px; }
+    .support-pill{ font-size:13px; padding:10px 12px; }
+  }
+
+
+</style>
+<section class="support-section" aria-labelledby="support-heading">
+  <!-- decorative burbles ONLY on the right-top and right-bottom edges -->
+  <div class="support-burbles" aria-hidden="true">
+    <div class="burble burble--top"></div> <!-- small top-right peek -->
+    <div class="burble burble--top-accent"></div>
+    <div class="burble burble--bottom"></div> <!-- small bottom-right peek -->
+  </div>
+  <div class="support-container">
+    <div class="support-text">
+      <h2 id="support-heading" class="heading-font">Learning That Fits Every Child</h2>
+     <style>
+  /* ---------- New: styled list to replace <br> separators ---------- */
+  .support-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+
+  .support-list li{
+    display:grid;
+    grid-template-columns:56px 1fr;
+    gap:14px;
+    align-items:flex-start;
+  }
+
+  /* thick rounded marker column */
+  .support-marker{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:56px;             /* reserve space for marker */
+  }
+  .support-marker::before{
+    content:"";
+    display:block;
+    width:14px;             /* thickness of the "pill" */
+    height:44px;            /* length of the "pill" */
+    border-radius:12px;
+    background: linear-gradient(180deg, rgba(123,97,255,1), rgba(47,209,255,0.9));
+    box-shadow: 0 10px 26px rgba(47,209,255,0.08), inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+
+  .support-list-title{
+    display:block;
+    font-weight:700;
+    font-size:16px;
+    color:#0f172a;
+    margin-bottom:6px;
+  }
+
+  .support-list-desc{
+    margin:0;
+    color:#475569;
+    font-size:15.5px;
+    line-height:1.45;
+    max-width:66ch;
+  }
+
+  /* compact / stacked marker for smaller screens */
+  @media (max-width:640px){
+    .support-list li{ grid-template-columns:40px 1fr; gap:12px; }
+    .support-marker::before{ width:12px; height:36px; }
+    .support-text .cta{ margin-top:14px; display:inline-block; }
+  }
+</style>
+
+<!-- replace the paragraph with this semantic list -->
+<ul class="support-list" aria-label="Who we help">
+  <li>
+    <span class="support-marker" aria-hidden="true"></span>
+    <div>
+      <strong class="support-list-title">For Parents</strong>
+      <p class="support-list-desc">Give your child the individual attention they deserve with flexible online sessions that fit your family's schedule.</p>
+    </div>
+  </li>
+
+  <li>
+    <span class="support-marker" aria-hidden="true"></span>
+    <div>
+      <strong class="support-list-title">For K–12 Students</strong>
+      <p class="support-list-desc">From early reading to GCSEs and beyond — we meet every child where they are and take them further.</p>
+    </div>
+  </li>
+
+  <li>
+    <span class="support-marker" aria-hidden="true"></span>
+    <div>
+      <strong class="support-list-title">For Exam Preparation</strong>
+      <p class="support-list-desc">Targeted prep for 11 Plus, GCSEs, SATs, NAPLAN and Common Entrance — structured, focused and results-driven.</p>
+    </div>
+  </li>
+</ul>
+
+    </div>
+    <div class="support-image-container" aria-hidden="false">
+      <img src="images/Portrait of excited black teenager h.jfif" alt="Smiling girl" class="support-image">
+    
+      </div>
+    </div>
+  </div>
+</section>
+  <style>
+    :root{
+      --bg:#f2f5fb;
+      --card-bg:#fff;
+      --purple:#7b61ff;
+      --pink:#ff3fc1;
+      --cyan:#2fd1ff;
+      --navy:#151833;
+      --muted:#6b7280;
+      --radius:18px;
+    }
+    /* Reset */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Poppins,system-ui,Segoe UI,Roboto,-apple-system,"Helvetica Neue",Arial;color:#111;background:var(--bg);}
+    /* CONTAINER */
+    .impact-section{padding:56px 20px 80px;}
+    .impact-title{font-size:36px;text-align:center;margin:8px 0 36px;color:#141426;font-weight:700}
+    .impact-grid{
+      max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:220px 300px;gap:22px;padding:0 20px;
+    }
+    /* Generic tile styling */
+    .tile{border-radius:var(--radius);overflow:hidden;position:relative;box-shadow:0 12px 30px rgba(16,24,40,0.08);display:flex;align-items:stretch;justify-content:center}
+    .tile img{width:100%;height:100%;object-fit:cover;display:block}
+  /* TOP ROW */
+.t1{grid-column:1 / 2;grid-row:1 / 2}
+.t2{
+  grid-column:2 / 3;
+  grid-row:1 / 2;
+  background:linear-gradient(180deg,#1b1238 0%, #24164d 100%);
+  color:#d9c8ff;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  padding:28px
+}
+.t3{grid-column:3 / 4;grid-row:1 / 2}
+.t4{
+  grid-column:4 / 5;
+  grid-row:1 / 2;
+  background:linear-gradient(180deg,#7b4de6,#9b70ff);
+  color:#fff;
+  padding:28px
+}
+
+/* BOTTOM ROW */
+.t5{
+  grid-column:1 / 2;
+  grid-row:2 / 3;
+  background:linear-gradient(180deg,#a98bff,#c2afff);
+  color:#4d2cb3;
+  padding:24px
+}
+.t6{grid-column:2 / 4;grid-row:2 / 3;display:flex}
+.t7{
+  grid-column:4 / 5;
+  grid-row:2 / 3;
+  background:linear-gradient(180deg,#6f49d8,#8e6cff);
+  color:#fff;
+  padding:24px
+}
+
+/* STAT blocks inside tiles */
+    .stat{font-weight:800;font-size:34px;line-height:1;margin-bottom:10px}
+    .label{font-size:15px;color:rgba(255,255,255,0.9);max-width:220px}
+    /* Specific styles for dark stat to match design */
+    .t2 .stat{color:var(--cyan)}
+    .t2 .label{color:rgba(255,255,255,0.85)}
+    /* Pink stat uses white text */
+    .t4 .label{color:rgba(255,255,255,0.9)}
+    /* Purple stat: smaller stat and label layout */
+    .t5 .stat{font-size:30px;color:#4b2ea6}
+    .t5 .label{color:rgba(0,0,0,0.6);margin-top:8px}
+    /* Cyan stat */
+    .t7 .stat{font-size:24px;color:var(--navy)}
+    .t7 .label{color:rgba(0,0,0,0.6);margin-top:8px}
+    /* Decorative shapes (subtle) */
+    .t2::after, .t4::after, .t5::after, .t7::after{
+      content:"";position:absolute;right:-10%;bottom:-10%;width:140px;height:140px;opacity:0.12;transform:rotate(18deg);border-radius:50%;
+      background:radial-gradient(circle at 20% 20%, rgba(255,255,255,0.18), transparent 40%);
+    }
+    /* Large center image has a button */
+    .t6{border-radius:var(--radius);overflow:hidden}
+    .t6 img{height:100%;width:100%;object-fit:cover}
+    .t6 .cta{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:linear-gradient(90deg,var(--purple),#8a7bff);color:#fff;padding:10px 20px;border-radius:999px;font-weight:700;box-shadow:0 8px 20px rgba(123,97,255,0.28);}
+    /* Small caption overlays for image tiles */
+    .image-caption{position:absolute;left:18px;bottom:18px;background:rgba(0,0,0,0.45);color:#fff;padding:8px 12px;border-radius:10px;font-size:13px}
+    /* Hover interactions */
+    .tile:hover{transform:translateY(-6px);transition:transform 220ms ease}
+    .t2:hover, .t4:hover, .t5:hover, .t7:hover{transform:translateY(-8px) scale(1.02)}
+    /* Responsive */
+    @media (max-width:900px){
+      .impact-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,220px)}
+      .t2{grid-column:2/3}
+      .t3{grid-column:1/2}
+      .t4{grid-column:2/3}
+      .t5{grid-column:1/2}
+      .t6{grid-column:2/3}
+      .t7{grid-column:1/3}
+    }
+    @media (max-width:520px){
+      .impact-title{font-size:24px}
+      .impact-grid{grid-template-columns:1fr;grid-auto-rows:200px}
+      .t6{grid-row:auto}
+      .image-caption{display:none}
+    }
+    /* -----------------------------
+   IPAD (tablet) — portrait & landscape
+   Target range: ~600px — 900px
+   Paste this block at the end of your <style> (it overrides earlier rules)
+   ----------------------------- */
+@media (min-width:600px) and (max-width:900px) {
+  :root { --mq-radius:14px; }
+
+  .impact-section {
+    padding:40px 16px 56px;
+  }
+
+  .impact-grid{
+    max-width:980px;
+    margin:0 auto;
+    display:grid;
+    /* 2 columns keeps the visual grid feeling on iPad */
+    grid-template-columns:repeat(2,1fr);
+    grid-auto-rows:auto;
+    gap:18px;
+    padding:0 12px;
+  }
+
+  /* keep image tiles obvious, shrink heavy shadows a bit */
+  .tile{border-radius:var(--mq-radius);box-shadow:0 10px 24px rgba(16,24,40,0.06);overflow:visible}
+
+  /* Make stat tiles behave like cards with a subtle border + internal padding */
+  .t2, .t4, .t5, .t7 {
+    padding:20px;
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    gap:12px;
+    border:1px solid rgba(16,24,40,0.06);
+    background-clip:padding-box; /* keeps gradients intact */
+    min-height:120px;
+  }
+
+  /* Ensure image tiles keep full-bleed look */
+  .t1, .t3, .t6 { overflow:hidden; padding:0; border:none; }
+
+  /* Layout placement for each tile on ipad sizes (keeps a balanced grid) */
+  .t1{grid-column:1 / 2; grid-row:1;}
+  .t2{grid-column:2 / 3; grid-row:1;}
+  .t3{grid-column:1 / 2; grid-row:2;}
+  .t4{grid-column:2 / 3; grid-row:2;}
+  .t5{grid-column:1 / 2; grid-row:3;}
+  .t6{grid-column:2 / 3; grid-row:3;}
+  .t7{grid-column:1 / 3; grid-row:4;}
+
+  /* Stat text sizing tuned for tablet */
+  .stat{font-size:28px}
+  .t5 .stat{font-size:26px}
+  .t7 .stat{font-size:20px}
+
+  .label{font-size:14px; max-width:unset; color:inherit; opacity:0.92}
+
+  /* Keep big CTA centered on wide tile but slightly smaller on tablets */
+  .t6 .cta{padding:9px 18px;font-size:14px;box-shadow:0 8px 18px rgba(123,97,255,0.22)}
+
+  /* image captions — keep visible but smaller */
+  .image-caption{font-size:12px;left:14px;bottom:14px;padding:6px 10px}
+}
+
+/* -----------------------------
+   PHONE (mobile) — narrow devices
+   Target: max-width:599px
+   This version makes stat cards feel like bordered strips and places the label
+   vertically (along the left edge) for a compact, readable phone layout.
+   ----------------------------- */
+@media (max-width:599px) {
+  :root { --mq-radius:12px; }
+
+  .impact-section{padding:20px 12px 36px;}
+
+  .impact-title{font-size:22px;margin-bottom:18px}
+
+  .impact-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    grid-auto-rows:auto;
+    gap:12px;
+    padding:0;
+  }
+
+  /* Make all tiles full-width stacked cards */
+  .tile{
+    border-radius:var(--mq-radius);
+    box-shadow:0 8px 20px rgba(16,24,40,0.06);
+    overflow:visible;
+    min-height:140px;
+    position:relative;
+  }
+
+  /* Image tiles: full-bleed but keep a small radius */
+  .t1, .t3, .t6 {
+    padding:0;
+  }
+  .t6 img, .t1 img, .t3 img{height:220px;object-position:center}
+
+  /* Stat cards get an inset border and extra left room for vertical label */
+  .t2, .t4, .t5, .t7 {
+    padding:18px 18px 18px 56px; /* leave space on left for vertical label */
+    border:1px solid rgba(16,24,40,0.06);
+    background-clip:padding-box;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:6px;
+    min-height:120px;
+  }
+
+  /* Create a thin vertical border line on the left for stat tiles */
+  .t2::before, .t4::before, .t5::before, .t7::before {
+    content:"";
+    position:absolute;
+    left:12px;
+    top:12px;
+    bottom:12px;
+    width:2px;
+    border-radius:2px;
+    background:linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.02));
+    pointer-events:none;
+  }
+
+  /* Move the .label to run vertically along that left border */
+  .t2 .label,
+  .t4 .label,
+  .t5 .label,
+  .t7 .label {
+    position:absolute;
+    left:4px;
+    top:50%;
+    transform:translateY(-50%);
+    writing-mode:vertical-rl;
+    text-orientation:mixed;
+    font-size:12px;
+    line-height:1;
+    white-space:nowrap;
+    margin:0;
+    padding:0;
+    color:rgba(0,0,0,0.7);
+    background:transparent;
+  }
+
+  /* Keep the numeric stat readable and a bit larger than label */
+  .stat{
+    font-size:26px;
+    font-weight:800;
+    margin:0;
+  }
+
+  /* Slightly reduce body text inside stat cards */
+  .brief{font-size:13px;color:rgba(0,0,0,0.65);margin-top:6px}
+
+  /* Hide small image captions on phones to reduce clutter */
+  .image-caption{display:none}
+
+  /* CTA adjustments for small screens */
+  .t6 .cta{left:50%;transform:translateX(-50%);bottom:14px;padding:9px 16px;font-size:14px}
+}
+/* -----------------------------------------
+   MEDIA QUERIES — iPad (tablet) & Phone only
+   Paste these at the end of your stylesheet
+   ----------------------------------------- */
+
+/* ========== IPAD / TABLET: 600px — 900px ========== */
+@media (min-width:600px) and (max-width:900px) {
+  /* section spacing */
+  #trusted { padding: 80px 0 !important; }
+
+  /* container width + inner padding */
+  #trusted > div { max-width:1180px !important; padding: 0 24px !important; }
+
+  /* reduce the huge gap, keep 2-column layout but tighter */
+  #trusted > div > div {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 36px !important;
+    align-items: start !important;
+  }
+
+  /* heading size */
+  #trusted .heading-font {
+    font-size: 36px !important;
+    margin-bottom: 48px !important;
+    text-align: center !important;
+  }
+
+  /* paragraph text tuning for tablet */
+  #trusted p {
+    font-size: 17px !important;
+    line-height: 1.65 !important;
+    margin-bottom: 22px !important;
+    color: #374151 !important;
+  }
+
+  /* image styling (right column) */
+  #trusted > div > div > div:nth-child(2) img {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 420px !important;
+    object-fit: cover !important;
+    border-radius: 24px !important;
+    box-shadow: 0 28px 64px rgba(91,33,182,0.14) !important;
+    display: block !important;
+  }
+
+  /* badge adjustments */
+  #trusted > div > div > div:nth-child(2) > div {
+    bottom: 20px !important;
+    left: 20px !important;
+    padding: 10px 18px !important;
+    font-size: 14px !important;
+    border-radius: 9999px !important;
+    box-shadow: 0 8px 26px rgba(0,0,0,0.12) !important;
+  }
+}
+
+/* ========== PHONE / MOBILE: up to 599px ========== */
+@media (max-width:599px) {
+  /* section spacing */
+  #trusted { padding: 40px 0 !important; }
+
+  /* container narrower padding */
+  #trusted > div { padding: 0 16px !important; }
+
+  /* stack columns into a single column and reduce gap */
+  #trusted > div > div {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+    align-items: stretch !important;
+  }
+
+  /* heading smaller and tighter */
+  #trusted .heading-font {
+    font-size: 28px !important;
+    margin-bottom: 22px !important;
+    text-align: center !important;
+    line-height: 1.05 !important;
+  }
+
+  /* paragraph scaling for readability on small screens */
+  #trusted p {
+    font-size: 16px !important;
+    line-height: 1.6 !important;
+    margin-bottom: 16px !important;
+  }
+
+  /* make image prominent but keep reasonable height */
+  #trusted > div > div > div:nth-child(2) img {
+    width: 100% !important;
+    height: 240px !important;
+    object-fit: cover !important;
+    border-radius: 20px !important;
+    box-shadow: 0 20px 50px rgba(91,33,182,0.12) !important;
+    display: block !important;
+  }
+
+  /* ensure the right-side wrapper stays positioned for badge */
+  #trusted > div > div > div:nth-child(2) { position: relative !important; }
+
+  /* badge smaller and inset so it doesn't overlap too much on small screens */
+  #trusted > div > div > div:nth-child(2) > div {
+    bottom: 14px !important;
+    left: 14px !important;
+    padding: 8px 14px !important;
+    font-size: 13px !important;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12) !important;
+    border-radius: 9999px !important;
+  }
+
+  /* if you prefer the image to appear before the text on phones,
+     uncomment the next two rules (they change visual order) */
+  /*
+  #trusted > div > div > div:nth-child(2) { order: -1 !important; }
+  #trusted > div > div { display:flex !important; flex-direction:column !important; }
+  */
+  
+}
+@media (max-width:768px){
+
+  .t6 .cta{
+    left:50%;
+    bottom:18px;
+    transform:translateX(-50%);
+    
+    padding:12px 22px;
+    font-size:14px;
+    width:80%;
+    max-width:260px;
+
+    text-align:center;
+    border-radius:999px;
+
+    display:block;
+  }
+
+}
+  </style>
+</head>
+<body><section id="impact" class="impact-section">
+<h2 class="impact-title">Why Choose Nurturebox Edu?</h2>
+
+  <div class="impact-grid">
+
+    <!-- top-left image -->
+    <div class="tile t1">
+      <img src="images/download (1).jfif" alt="child reading">
+      <div class="image-caption">Early Years Support</div>
+    </div>
+
+    <!-- top-second stat -->
+    <div class="tile t2">
+      <div>
+        <div class="stat">100+</div>
+        <div class="label">Students Tutored</div>
+        <p class="brief">
+          Supporting learners across primary and secondary levels with personalised tuition.
+        </p>
+      </div>
+    </div>
+
+    <!-- top-third image -->
+    <div class="tile t3">
+      <img src="images/how to writing unit.jfif" alt="online tuition">
+    </div>
+
+    <!-- top-right stat -->
+    <div class="tile t4">
+      <div>
+        <div class="stat">7+</div>
+        <div class="label">Countries Served</div>
+        <p class="brief">
+          Delivering high-quality online and in-person support across multiple regions.
+        </p>
+      </div>
+    </div>
+
+    <!-- bottom-left stat -->
+    <div class="tile t5">
+      <div>
+        <div class="stat">K–12</div>
+        <div class="label">All Grade Levels Covered</div>
+        <p class="brief">
+          From early years foundations to exam preparation and advanced coursework.
+        </p>
+      </div>
+    </div>
+<!-- bottom-center wide image -->
+<div class="tile t6">
+  <img src="images/download (2).jfif" alt="students studying">
+  <a class="cta" href="about.html#what-we-offer">What We Offer</a>
+</div>
+    <!-- bottom-right stat -->
+    <div class="tile t7">
+      <div>
+        <div class="stat">10+</div>
+        <div class="label">Subjects & Skills</div>
+        <p class="brief">
+          Covering core academics, exam skills, confidence building, and study strategies.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+</body>
+</html>
+
+<section id="trusted" style="background:#f8f4ff; padding:130px 0;">
+    <div style="max-width:1280px; margin:0 auto; padding:0 40px;">
+        
+        <h2 style="font-size:48px; text-align:center; margin-bottom:70px; color:#1f2937;" class="heading-font">
+            Trusted by Parents
+        </h2>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:90px; align-items:center;">
+
+            <!-- LEFT: TRUST TEXT -->
+            <div>
+                <p style="font-size:19px; line-height:1.7; color:#374151; margin-bottom:26px;">
+                    At NurtureBox Edu, we understand that choosing academic support for your child is an important decision. Parents trust us because we combine professional teaching expertise with a personalised approach that helps students truly understand their learning.
+                </p>
+                <p style="font-size:19px; line-height:1.7; color:#374151; margin-bottom:26px;">
+                    Since our founding, we have supported over 100 learners, helping students overcome learning challenges, improve their academic performance, and build lasting confidence in their abilities.
+                </p>
+                <p style="font-size:19px; line-height:1.7; color:#374151;">
+                    Our educators are trained professionals who are committed not only to improving grades but also to nurturing disciplined, confident, and independent learners. Every session is designed to provide structured support that strengthens understanding and prepares students for long-term academic success.
+                </p>
+            </div>
+
+            <!-- RIGHT: BEAUTIFUL IMAGE ONLY (as requested) -->
+            <div style="position:relative;">
+                <img src="images/Everyone can learn.jfif" 
+                     alt="Happy parent and child learning together" 
+                     style="width:100%; border-radius:32px; box-shadow:0 35px 80px rgba(91,33,182,0.18);">
+                
+                <!-- Optional subtle overlay badge -->
+                <div style="position:absolute; bottom:30px; left:30px; background:white; padding:12px 24px; border-radius:9999px; box-shadow:0 10px 30px rgba(0,0,0,0.15); font-weight:600; font-size:15px;">
+                    Over 100 families trust us
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- TESTIMONIAL -->
+<section class="testimonial-section">
+  <div class="testimonial-container">
+    <div class="testimonial-left">
+      <h2 class="heading-font">What Parents Are Saying</h2>
+    </div>
+    <!-- Carousel area: update/replace testimonials in the JS below -->
+    <div class="testimonial-right">
+      <div
+        class="testimonial-carousel"
+        id="testimonialCarousel"
+        aria-live="polite"
+        aria-atomic="true"
+        tabindex="0"
+      >
+        <blockquote class="testimonial-text" id="testimonialText">
+          <!-- JS injects quote here -->
+        </blockquote>
+        <div class="testimonial-author" id="testimonialAuthor">
+          <!-- JS injects author here -->
+        </div>
+      </div>
+      <!-- controls -->
+      <div class="testimonial-controls" aria-hidden="false">
+        <button class="testimonial-btn prev" id="prevBtn" aria-label="Previous testimonial">
+          ‹
+        </button>
+        <button class="testimonial-btn next" id="nextBtn" aria-label="Next testimonial">
+          ›
+        </button>
+      </div>
+      <!-- dot indicators -->
+      <div class="testimonial-dots" id="testimonialDots" aria-hidden="false"></div>
+    </div>
+  </div>
+</section>
+<style>
+  
+  /* ==================== TESTIMONIAL ==================== */
+  :root{
+    --light-bg: #f8fafc;
+    --royal-purple: #6d28d9;
+  }
+  .testimonial-section {
+    background: var(--light-bg);
+    padding: 120px 0;
+  }
+  .testimonial-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 120px;
+    align-items: center;
+  }
+  .testimonial-left h2 {
+    font-size: 42px;
+    line-height: 1.1;
+  }
+  /* The carousel container (keeps original look) */
+  .testimonial-right {
+    font-size: 22px;
+    line-height: 1.6;
+    font-style: italic;
+    color: #374151;
+    position: relative;
+    min-height: 140px; /* prevents layout shift when swapping */
+  }
+  .testimonial-carousel {
+    transition: opacity 400ms ease, transform 400ms ease;
+  }
+  /* fade/slide animation */
+  .fade-out {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  .fade-in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .testimonial-text {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.6;
+  }
+  .testimonial-author {
+    margin-top: 40px;
+    color: var(--royal-purple);
+    font-weight: 600;
+  }
+  /* Controls */
+  .testimonial-controls {
+    position: absolute;
+    top: 8px;
+    right: 0;
+    display: flex;
+    gap: 8px;
+  }
+  .testimonial-btn {
+    background: transparent;
+    border: 1px solid rgba(55,65,81,0.08);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .testimonial-btn:focus { outline: 3px solid rgba(109,40,217,0.18); }
+  /* dots */
+  .testimonial-dots {
+    margin-top: 16px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .testimonial-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(55,65,81,0.18);
+    cursor: pointer;
+    border: none;
+  }
+  .testimonial-dot[aria-current="true"] {
+    background: var(--royal-purple);
+    transform: scale(1.15);
+  }
+  /* responsive tweaks */
+  @media (max-width: 800px) {
+    .testimonial-container { gap: 40px; grid-template-columns: 1fr; padding: 0 24px; }
+    .testimonial-controls { top: auto; bottom: -50px; right: 0; }
+    .testimonial-dots { justify-content: flex-start; }
+  }
+  
+  
+</style>
+<script>
+ (function () {
+  // Add/remove or edit the testimonials below.
+  const testimonials = [
+    {
+      text:
+        "My daughter's confidence in Maths has completely transformed since starting with Nurture Box Edu.",
+      author: "— Parent, UK",
+    },
+    {
+      text:
+        "Ms D is very knowledgeable about what it takes to prepare for selective secondary options. She was patient and took the time to understand our son — his strengths and the areas we needed to focus on. He passed his exam and was admitted to the grammar school we wanted. We are very grateful.",
+      author:
+        "— Mr Alfred, Parent of 11+ student (St John's School, Leatherhead)",
+    },
+    {
+      text:
+        "Joshua used to hate lessons, especially mathematics. When we started with Nurturebox Edu we were already exhausted, but gradually he began to smile. I saw him ask questions in class and get excited about his assignments. He began telling Ms Tomi about his day and is a lot more confident — thanks to you.",
+      author: "— Ms Anita (Grade 4 parent)",
+    },
+    // add more objects here as needed
+  ];
+
+  
+    const intervalMs = 5000; // change rotation interval (ms)
+    let current = 0;
+    let timer = null;
+    const carousel = document.getElementById("testimonialCarousel");
+    const textEl = document.getElementById("testimonialText");
+    const authorEl = document.getElementById("testimonialAuthor");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const dotsContainer = document.getElementById("testimonialDots");
+    // Build dot indicators
+    testimonials.forEach((t, i) => {
+      const dot = document.createElement("button");
+      dot.className = "testimonial-dot";
+      dot.setAttribute("aria-label", "Show testimonial " + (i + 1));
+      dot.setAttribute("data-index", i);
+      dot.addEventListener("click", () => showTestimonial(i));
+      dotsContainer.appendChild(dot);
+    });
+    const dots = Array.from(dotsContainer.children);
+    function render(index) {
+      const t = testimonials[index];
+      // Use fade animation: apply fade-out, then swap text, then fade-in
+      carousel.classList.remove("fade-in");
+      carousel.classList.add("fade-out");
+      // Wait for the CSS transition to make it smooth
+      // 400ms chosen to match CSS transition
+      setTimeout(() => {
+        textEl.textContent = t.text;
+        authorEl.textContent = t.author;
+        // Update dots
+        dots.forEach((d, i) => d.setAttribute("aria-current", i === index ? "true" : "false"));
+        // announce change for screen readers by toggling aria-live content:
+        // (aria-live="polite" + the DOM update above is usually sufficient)
+        carousel.classList.remove("fade-out");
+        carousel.classList.add("fade-in");
+      }, 280);
+    }
+    function showTestimonial(index) {
+      if (index < 0) index = testimonials.length - 1;
+      if (index >= testimonials.length) index = 0;
+      current = index;
+      render(current);
+      restartTimer();
+    }
+    function next() {
+      showTestimonial(current + 1);
+    }
+    function prev() {
+      showTestimonial(current - 1);
+    }
+    function restartTimer() {
+      clearInterval(timer);
+      timer = setInterval(next, intervalMs);
+    }
+    // Controls
+    prevBtn.addEventListener("click", prev);
+    nextBtn.addEventListener("click", next);
+    // Pause on hover/focus
+    [carousel, prevBtn, nextBtn, ...dots].forEach((el) => {
+      el.addEventListener("mouseenter", () => clearInterval(timer));
+      el.addEventListener("mouseleave", restartTimer);
+      el.addEventListener("focusin", () => clearInterval(timer));
+      el.addEventListener("focusout", restartTimer);
+    });
+    // Keyboard navigation
+    carousel.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") next();
+      if (e.key === "ArrowLeft") prev();
+    });
+    // initialize
+    showTestimonial(0);
+    restartTimer();
+  })();
+</script>
+
+    <!-- FOOTER -->
+    <footer>
+        
+        <div class="main-footer">
+            <div class="footer-container">
+                <div>
+                  <div class="footer-logo">
+  <a href="/" class="footer-logo-link" aria-label="Nurture Box Edu home">
+    <img
+      src="images/logo.png"
+      srcset="images/logo.png 2x"
+      alt="Nurture Box Edu"
+      class="footer-logo-img"
+    />
+  </a>
+</div>
+<style>
+  .footer-logo {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 0; /* no gap since there is only the image */
+}
+/* keep the link as an inline-flex for alignment & hit-area */
+.footer-logo-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.footer-logo-img {
+  display: block;
+  height: clamp(120px, 27vw, 140px); /* much bigger */
+  width: auto;
+  max-width: 520px; /* prevents it stretching too wide */
+  object-fit: contain;
+  flex-shrink: 0;
+}
+/* small-screen tweak */
+@media (max-width: 420px) {
+  .footer-logo-img { height: clamp(32px, 8vw, 56px); max-width: 220px; }
+}
+
+
+</style>
+
+
+<style>
+/* ===================== iPAD / TABLET (768px – 1024px) ===================== */
+@media (max-width: 1024px) {
+  
+  /* NAVBAR – cleaner spacing */
+  .nav-container { padding: 0 24px; }
+  .logo-wordmark { height: clamp(42px, 11vw, 68px); }
+  
+  /* HERO – stack + smaller collage */
+  .hero { padding: 80px 0 60px; }
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    padding: 0 24px;
+  }
+  .hero-text h1 { font-size: 48px; }
+  .hero-text p { font-size: 21px; }
+  .hero-collage { height: 460px; }
+  
+  /* Collage positions for iPad */
+  .collage-1 { width: 280px; transform: translate(calc(-50% + 140px), calc(-50% - 140px)) rotate(-5deg); }
+  .collage-2 { width: 260px; transform: translate(calc(-50% - 140px), calc(-50% + 50px)) rotate(5deg); }
+  .collage-3 { width: 220px; transform: translate(calc(-50% - 4px), calc(-50% - 12px)) rotate(-1deg); }
+  .collage-badge { transform: translate(-50%, -160%); padding: 16px 24px; }
+
+  /* SERVICES – 2 columns */
+  .nb-services-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .nb-service-card { min-height: auto; padding: 28px 24px; }
+
+  /* HOW IT WORKS – tighter ring */
+  .how-section { padding: 72px 20px; }
+  .how-ring-wrap { width: 340px; height: 340px; }
+  .node { width: 82px; height: 82px; }
+  .node .node-icon { font-size: 24px; }
+  
+  /* SUPPORT – stack + smaller image */
+  .support-container { grid-template-columns: 1fr; gap: 40px; }
+  .support-image { max-height: 340px; }
+  .support-tags { position: static; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 10px; }
+
+  /* IMPACT GRID – 2 columns */
+  .impact-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(4, 210px);
+  }
+  .t6 { grid-column: 2/3; }
+  .t7 { grid-column: 1/3; }
+
+  /* TRUSTED BY PARENTS */
+  .trusted-grid { grid-template-columns: 1fr; gap: 50px; }
+
+  /* TESTIMONIAL */
+  .testimonial-container { gap: 60px; grid-template-columns: 1fr; }
+  .testimonial-right { font-size: 20px; }
+}
+
+
+@media (max-width: 767px) {
+
+  /* NAVBAR – full mobile experience */
+  .nav-container { padding: 0 16px; }
+  .logo-wordmark { height: clamp(36px, 10vw, 52px); max-width: 240px; }
+  .cta { padding: 10px 18px; font-size: 15px; }
+  .hamburger { width: 42px; height: 42px; font-size: 20px; }
+
+  /* HERO – super clean */
+  .hero { padding: 64px 0 40px; }
+  .hero-container { padding: 0 20px; }
+  .hero-text h1 { font-size: 34px; line-height: 1.1; }
+  .hero-text p { font-size: 18px; }
+  .hero-buttons { flex-direction: column; gap: 12px; }
+  .btn-primary-hero, .btn-secondary {
+    width: 100%;
+    justify-content: center;
+    padding: 16px 24px;
+    font-size: 17px;
+  }
+  .hero-collage { display: none !important; } /* clean on phone */
+  .hero-burbles { display: none; }
+
+  /* SERVICES – single column + bigger cards */
+  .nb-services-grid { grid-template-columns: 1fr; gap: 20px; }
+  .nb-service-card { padding: 32px 24px; }
+  .nb-services-title { font-size: 28px; }
+  .nb-view-services-btn { width: 100%; padding: 16px; font-size: 16px; }
+
+  /* HOW IT WORKS – fully stacked, no overlap */
+  .how-inner { grid-template-columns: 1fr; gap: 40px; }
+  .how-ring-wrap { order: 2; width: 280px; height: 280px; margin: 0 auto; }
+  .how-left, .how-right { order: 3; text-align: center; justify-items: center; padding: 0; }
+  .how-step { transform: none !important; }
+  .how-step h3 { font-size: 17px; }
+  .node { width: 72px; height: 72px; }
+  .node .node-icon { font-size: 22px; }
+  .node-label { display: block !important; bottom: -42px; font-size: 13px; }
+
+  /* SUPPORT */
+  .support-section { padding: 80px 0; }
+  .support-image { max-height: 280px; }
+  .support-tags { flex-direction: column; }
+  .support-pill { max-width: 100%; }
+
+  /* IMPACT – fully stacked */
+  .impact-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 190px;
+    gap: 18px;
+  }
+  .impact-title { font-size: 28px; }
+  .t6 .cta { font-size: 15px; padding: 12px 20px; }
+
+  /* TRUSTED BY PARENTS */
+  .trusted-grid > div { padding: 0 20px; }
+  .trusted-grid img { border-radius: 24px; }
+
+  /* TESTIMONIAL */
+  .testimonial-container { padding: 0 20px; gap: 40px; }
+  .testimonial-right { font-size: 19px; line-height: 1.55; }
+  .testimonial-controls { bottom: -40px; }
+
+  /* FOOTER */
+
+  .footer-top-content { flex-direction: column; text-align: center; gap: 32px; }
+  .footer-btn { width: 100%; justify-content: center; }
+  .footer-bottom { font-size: 13px; padding: 24px 16px; }
+}
+
+/* Extra small phones (≤ 480px) – final polish */
+@media (max-width: 480px) {
+  .hero-text h1 { font-size: 31px; }
+  .nb-services-title { font-size: 26px; }
+  .how-title { font-size: 26px; }
+  .how-subtitle { font-size: 15px; }
+  .impact-title { font-size: 26px; }
+}
+
+/* Mobile (phones) overrides — drop this in at the end of your CSS */
+@media screen and (max-width: 480px) {
+  /* prevent any horizontal scroll / right white space */
+  html, body { width: 100% !important; overflow-x: hidden !important; margin: 0 !important; padding: 0 !important; }
+
+}
+
+/* iPad / tablet overrides — drop this at the end of your CSS */
+/* Targets typical tablet widths (including iPad and iPad Pro) */
+@media screen and (min-width: 481px) and (max-width: 1024px) {
+  /* remove horizontal overflow and force viewport fit */
+  html, body { width: 100% !important; overflow-x: hidden !important; margin: 0 !important; padding: 0 !important; }
+
+ 
+}
+</style>
+                    <p style="max-width:280px; color:#94a3b8;">Personalised 1-on-1 Online Tutoring — Built Around Your Child. Serving families across the UK, the US, Canada, Australia and Asia.</p>
+                   
+                    <div class="footer-social">
+                 <!-- Font Awesome (CDN) - include once in your <head> -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Social links -->
+<div class="social-links" style="display:flex; gap:10px; align-items:center;">
+  <!-- Facebook -->
+  <a href="https://www.facebook.com/profile.php?id=61561152778186"
+     target="_blank" rel="noopener noreferrer" aria-label="Facebook" style="text-decoration:none;">
+    <i class="fab fa-facebook-f" aria-hidden="true"></i>
+  </a>
+
+  <!-- TikTok -->
+  <a href="https://www.tiktok.com/@nurturebox_edu?_r=1&_t=ZS-94bgpN7flgO"
+     target="_blank" rel="noopener noreferrer" aria-label="TikTok" style="text-decoration:none;">
+    <i class="fab fa-tiktok" aria-hidden="true"></i>
+  </a>
+
+  <!-- LinkedIn (kept your two examples, added rel & aria) -->
+  <a href="https://www.linkedin.com/in/deborah-lawanson-0a51461a5" target="_blank"
+     rel="noopener noreferrer" aria-label="LinkedIn - Deborah Lawanson" style="text-decoration:none;">
+    <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+  </a>
+
+</div>
+<style>
+  .social-links a {
+  color: inherit;
+  transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+  color: #8a2be2 !important; /* purple */
+}
+
+
+</style>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Courses</h4>
+                  
+                 <a href="courses.html#maths" >Mathematics</a>
+            <a href="courses.html#english" >English</a>
+            <a href="courses.html#science">Science</a>
+            <a href="courses.html#history">History</a>
+            <a href="courses.html#social" >Social Studies</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="work.html">How It Works</a>
+                    <a href="about.html">About Us</a>
+                    <a href="about.html#team">Our Team</a>
+                    <a href="blog.html">Blog &amp; Resources</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <a href="tel:+447827183275">+44 7827 183275 (UK)</a>
+                    <a href="tel:+2349077755476">+234 907 775 5476 (Nigeria)</a>
+                    <a href="#">admin@nurtureboxedu.com</a>
+           
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            Company Registration: <strong style="color:var(--gold);">15826301</strong> •
+            © 2025 NurtureBox Edu Ltd. All Rights Reserved
+        </div>
+    </footer>
+    <script>
+        function showDropdown(el) {
+            const menu = el.querySelector('.dropdown-menu');
+            if (menu) menu.classList.add('dropdown-active');
+        }
+        function hideDropdown(el) {
+            const menu = el.querySelector('.dropdown-menu');
+            if (menu) menu.classList.remove('dropdown-active');
+        }
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+        }
+        function toggleSubMenu(el) {
+            const next = el.nextElementSibling;
+            if (next) next.style.display = next.style.display === 'block' ? 'none' : 'block';
+        }
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                document.getElementById('navbar').style.boxShadow = '0 10px 40px rgba(0,0,0,0.12)';
+            }
+        });
+        console.log('%c✅ COMPLETE Nurture Box Edu Landing Page Loaded with updated homepage write-up!', 'color:#D4AF37; font-size:18px; font-weight:bold');
+    </script>
+    <style>
+      /* == Footer logo overrides (phones + iPad/tablet only) ==
+   Paste this at the END of your stylesheet so it overrides previous rules. */
+
+/* Phones — up to 480px */
+@media screen and (max-width: 480px) {
+  .footer-logo-img {
+    /* bigger on phones than your current small-screen tweak */
+    height: clamp(186px, 14vw, 110px) !important;
+    max-width: 360px !important;
+    width: auto !important;
+    object-fit: contain !important;
+  }
+
+  .footer-logo {
+    align-items: center !important;
+    margin-bottom: 12px !important;
+  }
+}
+
+/* iPad / tablet — 481px to 1024px */
+@media screen and (min-width: 481px) and (max-width: 1024px) {
+  .footer-logo-img {
+    /* noticeably larger for tablets */
+    height: clamp(140px, 22vw, 220px) !important;
+    max-width: 720px !important;
+    width: auto !important;
+    object-fit: contain !important;
+  }
+
+  .footer-logo {
+    align-items: center !important;
+    margin-bottom: 20px !important;
+  }
+}
+    </style>
+    <script>
+  (function(){
+    var options={hash_id:'Ud6QP'};
+    var proto='https://static.getbutton.io';
+    var s=document.createElement('script');
+    s.defer=true;s.src=proto+'/widget/bundle.js?id='+options.hash_id;
+    var x=document.getElementsByTagName('script')[0];
+    x.parentNode.insertBefore(s,x);
+  })();
+</script>
+</body>
+</html>
